@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>geometryqu — Lab Geometri Al-Qur'an</title>
+    <meta name="description" content="geometryqu: lab geometri Al-Qur'an — komposisi cincin, sarang lebah 114 surah, dan lapis munasabah, dengan status validasi terbuka untuk setiap model." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#f6f4ee; --bg-2:#efece2; --card:#fffdf8; --card-2:#f1eee3;
+        --ink:#1c2420; --ink-soft:#4c5a53; --line:#d8d2c2;
+        --teal:#0e5a4c; --teal-deep:#093f35; --teal-ink:#e7f0ea;
+        --gold:#a97e1f; --gold-bright:#c49a2e;
+        --pair-a:#0e7a66; --pair-b:#b4562f; --pair-c:#96700f; --pair-d:#3f6390; --pair-e:#6d4a7a;
+        --val:#177245; --val-bg:#e2efe4; --draf:#8a5d00; --draf-bg:#f7ecd2; --disp:#9c2b2b; --disp-bg:#f9e3e0;
+        --shadow:0 1px 2px rgba(20,30,25,.06),0 8px 24px rgba(20,30,25,.06);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d1714; --bg-2:#122019; --card:#14231e; --card-2:#1a2c26;
+          --ink:#e8ece7; --ink-soft:#a9bab1; --line:#2c4239;
+          --teal:#2f9c83; --teal-deep:#0a2e27; --teal-ink:#dcefe6;
+          --gold:#d3a83e; --gold-bright:#e3bc55;
+          --pair-a:#2f9c83; --pair-b:#d07a4e; --pair-c:#c49a2e; --pair-d:#6d97c4; --pair-e:#a37fb5;
+          --val:#5cc98a; --val-bg:#173527; --draf:#e5bc62; --draf-bg:#3a2f14; --disp:#ef9a90; --disp-bg:#3d1d1a;
+          --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+          color-scheme: dark;
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
+      body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Public Sans",system-ui,sans-serif; font-size:16.5px; line-height:1.6; }
+      h1,h2,h3{ font-family:"Spectral",Georgia,serif; line-height:1.18; margin:0; }
+      .ar{ font-family:"Amiri",serif; }
+      .mono{ font-family:"IBM Plex Mono",monospace; }
+      a{ color:var(--teal); }
+      .wrap{ max-width:1180px; margin:0 auto; padding:0 20px; }
+
+      /* ---------- hero ---------- */
+      .hero{ background:var(--teal-deep); color:var(--teal-ink); position:relative; overflow:hidden; }
+      .hero-pattern{ position:absolute; inset:0; opacity:.13; pointer-events:none; }
+      .hero-inner{ position:relative; padding:52px 0 44px; }
+      .wordmark{ font-family:"IBM Plex Mono",monospace; font-size:15px; letter-spacing:.14em; color:var(--gold-bright); text-transform:lowercase; }
+      .hero h1{ font-size:clamp(30px,5vw,50px); font-weight:700; max-width:19ch; margin-top:14px; color:#fff; }
+      .hero .lede{ margin:16px 0 0; max-width:64ch; font-size:17.5px; color:#cfe0d6; }
+      .hero .lede b{ color:#fff; }
+      .hero-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:26px 52px; align-items:center; }
+      @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+      .hero-fig{ margin:0; text-align:center; }
+      .hero-fig svg{ width:100%; max-width:330px; height:auto; display:block; margin:0 auto; }
+      @media (max-width:900px){ .hero-fig svg{ max-width:250px; } }
+      .hero-fig figcaption{ margin-top:10px; font-size:13.5px; color:#b9cec2; line-height:1.55; }
+      .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,.16);
+        border:1px solid rgba(255,255,255,.16); border-radius:12px; overflow:hidden; margin-top:34px; }
+      @media (max-width:640px){ .stats{ grid-template-columns:repeat(2,1fr); } }
+      .stat{ background:rgba(6,32,27,.55); padding:14px 16px; }
+      .stat b{ display:block; font-family:"Spectral",serif; font-size:27px; color:#fff; line-height:1.1; }
+      .stat span{ font-size:13px; color:#b9cec2; }
+      .hero-nav{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+      .hero-nav a{ display:inline-flex; align-items:center; min-height:40px; padding:6px 16px; border-radius:999px;
+        border:1px solid rgba(255,255,255,.35); color:#fff; text-decoration:none; font-size:14.5px; font-weight:600; }
+      .hero-nav a:hover{ background:rgba(255,255,255,.1); }
+      .hero-nav a.primary{ background:var(--gold); border-color:var(--gold); color:#1d1602; }
+
+      /* ---------- sections ---------- */
+      section.blk{ padding:56px 0 8px; }
+      .sec-head{ display:flex; align-items:baseline; gap:14px; }
+      .sec-head .no{ font-family:"IBM Plex Mono",monospace; font-size:14px; font-weight:600; color:var(--gold);
+        border:1.5px solid var(--gold); border-radius:8px; padding:2px 9px; }
+      .sec-head h2{ font-size:clamp(24px,3.4vw,34px); font-weight:700; }
+      .sec-sub{ margin:12px 0 0; max-width:72ch; color:var(--ink-soft); font-size:16.5px; }
+      .sec-sub b{ color:var(--ink); }
+
+      .card{ background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); }
+      .badge{ display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.06em; padding:3px 9px; border-radius:999px; vertical-align:middle; }
+      .badge-val{ background:var(--val-bg); color:var(--val); }
+      .badge-draf{ background:var(--draf-bg); color:var(--draf); }
+      .badge-disp{ background:var(--disp-bg); color:var(--disp); }
+
+      /* ring explainer */
+      .explain-grid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:22px; margin-top:24px; align-items:start; }
+      @media (max-width:860px){ .explain-grid{ grid-template-columns:1fr; } }
+      .ringbox{ padding:22px; text-align:center; }
+      .ringbox svg{ width:100%; max-width:400px; height:auto; }
+      .ring-legend{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
+      .ring-legend button{ font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; border-radius:999px;
+        border:1.5px solid var(--line); background:var(--card-2); color:var(--ink); padding:4px 14px; min-height:36px; }
+      .ring-legend button[aria-pressed="true"]{ border-color:var(--ink); background:var(--ink); color:var(--bg); }
+      .steps{ display:grid; gap:14px; }
+      .step{ padding:18px 20px; display:flex; gap:16px; }
+      .step .n{ font-family:"Spectral",serif; font-size:30px; font-weight:700; color:var(--gold); line-height:1; flex:0 0 auto; }
+      .step h3{ font-size:18.5px; margin-bottom:4px; }
+      .step p{ margin:0; color:var(--ink-soft); font-size:15.5px; }
+      .ring-note{ margin-top:14px; padding:14px 18px; font-size:15px; color:var(--ink-soft); }
+      .ring-note b{ color:var(--ink); }
+
+      /* explorer */
+      .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+      .tabs button{ font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:8px 18px; min-height:44px;
+        border-radius:10px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); }
+      .tabs button[aria-selected="true"]{ background:var(--teal-deep); border-color:var(--teal-deep); color:#fff; }
+      @media (prefers-color-scheme: dark){ .tabs button[aria-selected="true"]{ background:var(--teal); border-color:var(--teal); color:#06231c; } }
+      .model-head{ margin-top:20px; padding:20px 22px; }
+      .model-head h3{ font-size:22px; }
+      .model-head .src{ margin-top:6px; font-size:14.5px; color:var(--ink-soft); }
+      .model-head .src b{ color:var(--ink); }
+      .explorer-grid{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:22px; margin-top:18px; align-items:start; }
+      @media (max-width:860px){ .explorer-grid{ grid-template-columns:1fr; } }
+      .mirror{ padding:18px; }
+      .mrow{ display:block; width:100%; text-align:left; font:inherit; cursor:pointer; background:none; border:none; padding:3px 0; }
+      .mrow .bar{ border:1.5px solid transparent; border-radius:9px; padding:9px 13px; color:#fff;
+        display:flex; justify-content:space-between; align-items:baseline; gap:12px; transition:opacity .15s, transform .15s; }
+      .mrow .lab{ font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; letter-spacing:.05em; opacity:.92; white-space:nowrap; }
+      .mrow .thm{ font-size:14px; font-weight:600; line-height:1.35; text-align:right; }
+      .mrow .ref{ font-family:"IBM Plex Mono",monospace; font-size:12px; opacity:.85; white-space:nowrap; }
+      .mrow[data-pair="A"] .bar{ background:var(--pair-a); }
+      .mrow[data-pair="B"] .bar{ background:var(--pair-b); }
+      .mrow[data-pair="C"] .bar{ background:var(--pair-c); }
+      .mrow[data-pair="D"] .bar{ background:var(--pair-d); }
+      .mrow[data-pair="E"] .bar{ background:var(--pair-e); }
+      .mrow[data-pair="S"] .bar{ background:var(--teal); }
+      .mrow.pivot .bar{ outline:3px solid var(--gold); outline-offset:2px; }
+      .mrow.centre .bar{ outline:2px dashed rgba(255,255,255,.85); outline-offset:-5px; }
+      .mrow.sel .bar{ border-color:var(--ink); transform:scale(1.015); }
+      .mrow.dim{ opacity:.35; }
+      .indent-0{ padding-left:0; padding-right:0; } .indent-1{ padding-left:5%; padding-right:5%; }
+      .indent-2{ padding-left:10%; padding-right:10%; } .indent-3{ padding-left:15%; padding-right:15%; }
+      .indent-4{ padding-left:20%; padding-right:20%; }
+      .axis-note{ text-align:center; font-size:12.5px; color:var(--ink-soft); margin-top:8px; }
+      .detail{ padding:20px 22px; position:sticky; top:14px; }
+      @media (max-width:860px){ .detail{ position:static; } }
+      .detail .pairline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+      .detail .pairdot{ width:16px; height:16px; border-radius:4px; flex:0 0 16px; }
+      .detail h3{ font-size:20px; margin-top:8px; }
+      .detail .verse-ar{ font-size:24px; line-height:2; direction:rtl; text-align:right; margin:12px 0 6px; }
+      .detail p{ font-size:15.5px; color:var(--ink-soft); }
+      .detail .mirror-note{ margin-top:14px; padding:12px 14px; background:var(--card-2); border-radius:10px; font-size:14.5px; }
+      .detail .mirror-note b{ color:var(--teal); }
+      .detail .hint{ color:var(--ink-soft); font-size:15px; }
+
+      /* honeycomb */
+      .honey-grid{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); gap:22px; margin-top:24px; align-items:start; }
+      @media (max-width:900px){ .honey-grid{ grid-template-columns:1fr; } }
+      .honeybox{ padding:18px 10px 10px; }
+      .honeybox svg{ width:100%; height:auto; display:block; }
+      .hexcell{ cursor:pointer; }
+      .hexcell polygon{ stroke:var(--card); stroke-width:1.4; transition:opacity .12s; }
+      .hexcell:hover polygon, .hexcell:focus polygon{ stroke:var(--ink); stroke-width:2; }
+      .hexcell text{ font-family:"IBM Plex Mono",monospace; font-size:8.5px; font-weight:600; fill:#fff; pointer-events:none; }
+      .hexcell.hasmodel polygon{ stroke:var(--gold-bright); stroke-width:2; }
+      .group-legend{ display:grid; gap:8px; margin-top:6px; }
+      .group-legend .gl{ display:flex; gap:10px; align-items:baseline; font-size:14.5px; }
+      .group-legend .sw{ width:14px; height:14px; border-radius:4px; flex:0 0 14px; position:relative; top:2px; }
+      .group-legend .rng{ font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-soft); white-space:nowrap; }
+      .surah-picker{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px; }
+      .surah-picker label{ font-weight:600; font-size:15px; }
+      .surah-picker select{ font:inherit; font-size:15.5px; padding:8px 12px; border-radius:9px; border:1.5px solid var(--line);
+        background:var(--card); color:var(--ink); min-height:44px; max-width:100%; }
+      .surah-detail{ padding:20px 22px; position:sticky; top:14px; }
+      @media (max-width:900px){ .surah-detail{ position:static; } }
+      .surah-detail h3{ font-size:22px; }
+      .surah-detail .ar-name{ font-size:27px; color:var(--teal); }
+      .surah-detail dl{ display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:14px 0 0; font-size:15px; }
+      .surah-detail dt{ color:var(--ink-soft); } .surah-detail dd{ margin:0; font-weight:600; }
+
+      /* layers */
+      .layers{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:24px; }
+      @media (max-width:760px){ .layers{ grid-template-columns:1fr; } }
+      .layer{ padding:20px 22px; }
+      .layer.wide{ grid-column:1 / -1; }
+      .layer h3{ font-size:19px; }
+      .layer .who{ font-size:13.5px; color:var(--gold); font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin-bottom:6px; font-family:"IBM Plex Mono",monospace; }
+      .layer p{ margin:8px 0 0; font-size:15.5px; color:var(--ink-soft); }
+      .layer p b{ color:var(--ink); }
+
+      /* validation */
+      .val-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+      @media (max-width:760px){ .val-grid{ grid-template-columns:1fr; } }
+      .val-card{ padding:20px 22px; }
+      .val-card h3{ font-size:18px; margin-top:10px; }
+      .val-card p{ font-size:15px; color:var(--ink-soft); margin:6px 0 0; }
+      .caution{ margin-top:16px; padding:18px 22px; font-size:15.5px; }
+      .caution b{ color:var(--disp); }
+
+      /* scholars */
+      .scholars{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+      @media (max-width:900px){ .scholars{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:560px){ .scholars{ grid-template-columns:1fr; } }
+      .scholar{ padding:18px 20px; }
+      .scholar h3{ font-size:18px; }
+      .scholar .work{ font-style:italic; font-size:14.5px; color:var(--teal); margin-top:2px; }
+      .scholar p{ font-size:14.5px; color:var(--ink-soft); margin:8px 0 0; }
+
+      /* maryam schemes */
+      .subhead{ margin-top:36px; }
+      .subhead h3{ font-size:22px; }
+      .subhead p{ margin:8px 0 0; max-width:72ch; color:var(--ink-soft); }
+      .schemes{ display:grid; gap:12px; margin-top:18px; }
+      .scheme{ padding:16px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 16px; align-items:start; }
+      .scheme .meta{ font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; letter-spacing:.05em; color:var(--gold); text-transform:uppercase; }
+      .scheme h3{ font-size:18px; margin-top:2px; }
+      .scheme p{ margin:6px 0 0; font-size:15px; color:var(--ink-soft); grid-column:1 / -1; }
+      @media (max-width:560px){ .scheme{ grid-template-columns:1fr; } }
+
+      /* honeycomb filters */
+      .honey-filters{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; align-items:center; }
+      .honey-filters .flabel{ font-weight:600; font-size:14.5px; }
+      .honey-filters button{ font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; padding:5px 13px; min-height:36px;
+        border-radius:999px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); }
+      .honey-filters button[aria-pressed="true"]{ background:var(--teal-deep); border-color:var(--teal-deep); color:#fff; }
+      @media (prefers-color-scheme: dark){ .honey-filters button[aria-pressed="true"]{ background:var(--teal); border-color:var(--teal); color:#06231c; } }
+      .hexcell{ transition:opacity .15s; }
+      .hexcell.fdim{ opacity:.14; }
+      .filter-count{ font-size:14px; color:var(--ink-soft); margin:10px 0 0; }
+
+      /* marasid map */
+      .marasid-grid{ display:flex; flex-wrap:wrap; gap:3px; margin-top:14px; }
+      .marasid-grid .mc{ width:23px; height:23px; border-radius:5px; font-family:"IBM Plex Mono",monospace;
+        font-size:9.5px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+      .mc-sub{ background:var(--teal); color:#fff; }
+      .mc-empty{ background:var(--draf-bg); color:var(--draf); border:1px solid var(--gold-bright); }
+      .mc-absent{ background:var(--card-2); color:var(--ink-soft); border:1px solid var(--line); }
+      .marasid-legend{ display:grid; gap:6px; margin-top:12px; }
+      .marasid-legend .lg{ display:flex; gap:10px; align-items:baseline; font-size:14.5px; color:var(--ink-soft); }
+      .marasid-legend .sw{ width:14px; height:14px; border-radius:4px; flex:0 0 14px; position:relative; top:2px; }
+      .marasid-legend b{ color:var(--ink); }
+
+      /* glossary */
+      .gloss{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+      @media (max-width:900px){ .gloss{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:560px){ .gloss{ grid-template-columns:1fr; } }
+      .term{ padding:18px 20px; }
+      .term h3{ font-size:17.5px; }
+      .term p{ font-size:14.5px; color:var(--ink-soft); margin:6px 0 0; }
+
+      footer{ margin-top:64px; background:var(--teal-deep); color:#cfe0d6; }
+      footer .wrap{ padding-top:34px; padding-bottom:38px; }
+      footer h2{ color:#fff; font-size:22px; }
+      footer p{ max-width:68ch; font-size:15px; }
+      footer a{ color:var(--gold-bright); }
+      .foot-links{ display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; font-size:15px; }
+      .foot-links a{ display:inline-flex; align-items:center; min-height:36px; }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <svg class="hero-pattern" width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <pattern id="geo" width="72" height="72" patternUnits="userSpaceOnUse">
+            <path d="M36 6 L66 36 L36 66 L6 36 Z" fill="none" stroke="#ffffff" stroke-width="1"/>
+            <path d="M36 18 L54 36 L36 54 L18 36 Z" fill="none" stroke="#ffffff" stroke-width="1"/>
+            <circle cx="36" cy="36" r="3" fill="#ffffff"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#geo)"/>
+      </svg>
+      <div class="wrap hero-inner">
+        <div class="wordmark">geometryqu</div>
+        <div class="hero-grid">
+          <div>
+            <h1>Geometri Al-Qur'an: surah sebagai bangunan yang berpola</h1>
+            <p class="lede">Lab ini memetakan dua pola besar susunan Al-Qur'an: <b>komposisi cincin</b> — bagian-bagian teks yang saling bercermin mengelilingi satu poros di tengah — dan <b>sarang lebah 114 surah</b> — seluruh surah dalam 19 sel heksagon. Setiap model ditampilkan apa adanya: siapa yang mengusulkannya, dari buku apa, dan sudah sejauh mana ia terverifikasi.</p>
+            <nav class="hero-nav" aria-label="Navigasi halaman">
+              <a class="primary" href="#penjelajah">Jelajahi model cincin</a>
+              <a href="#sarang">Sarang lebah 114 surah</a>
+              <a href="#lapisan">Lapis munasabah</a>
+              <a href="#validasi">Cara validasi</a>
+              <a href="#istilah">Istilah kunci</a>
+            </nav>
+          </div>
+          <figure class="hero-fig">
+            <svg viewBox="0 0 320 300" role="img" aria-label="Diagram komposisi cincin: pasangan A, B, C mengelilingi poros">
+              <circle cx="160" cy="150" r="128" fill="none" stroke="#c49a2e" stroke-width="1.5" stroke-dasharray="3 6" opacity=".7"/>
+              <path d="M 62 78 A 118 118 0 0 1 258 78" fill="none" stroke="#2f9c83" stroke-width="17"/>
+              <path d="M 40 118 A 124 124 0 0 1 56 190" fill="none" stroke="#d07a4e" stroke-width="17"/>
+              <path d="M 264 118 A 124 124 0 0 1 280 190" fill="none" stroke="#d07a4e" stroke-width="17"/>
+              <path d="M 66 232 A 118 118 0 0 0 254 232" fill="none" stroke="#2f9c83" stroke-width="17"/>
+              <path d="M 92 40 A 122 122 0 0 1 128 26" fill="none" stroke="#c49a2e" stroke-width="17"/>
+              <path d="M 192 26 A 122 122 0 0 1 228 40" fill="none" stroke="#c49a2e" stroke-width="17"/>
+              <circle cx="160" cy="150" r="47" fill="#c49a2e"/>
+              <text x="160" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1d1602">POROS</text>
+              <text x="160" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1d1602">pusat surah</text>
+              <text x="160" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#7fd1ba" font-family="IBM Plex Mono, monospace">A</text>
+              <text x="160" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#7fd1ba" font-family="IBM Plex Mono, monospace">A′</text>
+              <text x="30" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#eda87f" font-family="IBM Plex Mono, monospace">B</text>
+              <text x="290" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#eda87f" font-family="IBM Plex Mono, monospace">B′</text>
+              <text x="98" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#e3bc55" font-family="IBM Plex Mono, monospace">C</text>
+              <text x="222" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#e3bc55" font-family="IBM Plex Mono, monospace">C′</text>
+            </svg>
+            <figcaption>Komposisi cincin: pasangan cermin A↔A′, B↔B′, C↔C′ mengelilingi satu poros di tengah. Kedudukan poros sering menjadi titik berat makna surah.</figcaption>
+          </figure>
+        </div>
+        <div class="stats" role="list" aria-label="Angka kunci lab">
+          <div class="stat" role="listitem"><b>123</b><span>model cincin &amp; struktur surah dalam prototipe riset</span></div>
+          <div class="stat" role="listitem"><b>114</b><span>surah terpetakan dalam sarang lebah</span></div>
+          <div class="stat" role="listitem"><b>19 × 6</b><span>sel heksagon × surah per sel</span></div>
+          <div class="stat" role="listitem"><b>92<span style="font-size:17px;">/114</span></b><span>surah berbingkai awal–akhir substantif di Marasid al-Matali' al-Suyuti</span></div>
+          <div class="stat" role="listitem"><b>7</b><span>lapis munasabah antar-surah</span></div>
+          <div class="stat" role="listitem"><b>113</b><span>kaitan berurutan antar-surah (1→2 sampai 113→114)</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ============ 1 · APA ITU CINCIN ============ -->
+      <section class="blk" id="cincin">
+        <div class="sec-head"><span class="no">1</span><h2>Apa itu komposisi cincin?</h2></div>
+        <p class="sec-sub">Komposisi cincin (<i>ring composition</i>) adalah susunan teks kuno yang dikenal juga sebagai <b>kiasmus</b>: paruh pertama berjalan maju A → B → C, lalu teks berbalik di satu <b>poros</b>, dan paruh kedua berjalan pulang C′ → B′ → A′. Pasangan yang bercermin biasanya berbagi kata kunci, tema, atau adegan yang sama — pembuka dijawab penutup, dan makna terberat diletakkan di tengah, bukan di akhir.</p>
+        <div class="explain-grid">
+          <div class="card ringbox">
+            <svg id="ringSvg" viewBox="0 0 400 330" role="img" aria-label="Diagram interaktif komposisi cincin"></svg>
+            <div class="ring-legend" role="group" aria-label="Sorot pasangan cermin">
+              <button type="button" data-pairbtn="A" aria-pressed="false">Pasangan A ↔ A′</button>
+              <button type="button" data-pairbtn="B" aria-pressed="false">Pasangan B ↔ B′</button>
+              <button type="button" data-pairbtn="C" aria-pressed="false">Pasangan C ↔ C′</button>
+              <button type="button" data-pairbtn="P" aria-pressed="false">Poros</button>
+            </div>
+            <p class="axis-note">Bar emas di tengah adalah poros — titik balik tempat pesan pusat diletakkan. Klik tombol untuk menyorot satu pasangan pada diagram.</p>
+          </div>
+          <div>
+            <div class="steps">
+              <div class="card step"><div class="n">1</div><div><h3>Baca dari tepi ke tengah</h3><p>Perhatikan bagaimana bagian pertama dan terakhir saling menjawab: tema yang dibuka di awal biasanya ditutup — dengan kata atau gambaran yang sama — di akhir.</p></div></div>
+              <div class="card step"><div class="n">2</div><div><h3>Temukan porosnya</h3><p>Di titik balik itulah poros berada. Dalam banyak skema, poros memuat pesan pusat surah: perubahan kiblat dan “umat pertengahan” di Al-Baqarah 142–152, atau <i>iyyāka naʿbudu wa-iyyāka nastaʿīn</i> di Al-Fatihah 1:5.</p></div></div>
+              <div class="card step"><div class="n">3</div><div><h3>Uji, jangan langsung percaya</h3><p>Skema cincin adalah <b>usulan bacaan</b>, bukan fakta teks. Lab ini membedakan tegas antara teks ayat (mengikuti mushaf standar) dan pemetaan struktural (usulan sarjana) — dan memberi label status pada setiap pemetaan.</p></div></div>
+            </div>
+            <div class="card ring-note"><b>Bukan satu-satunya pola.</b> Tidak semua surah dibaca sebagai cincin: sebagian skema berbentuk paralel, sebagian berurutan (sekuensial), dan sebagian sarjana menolak pembacaan cincin untuk surah tertentu. Perbedaan itu ditampilkan, bukan disembunyikan — lihat <a href="#maryam">perbandingan skema QS Maryam</a> di Bagian 2, yang memiliki skema cincin, skema dua bagian, dan skema 16 seksi yang secara eksplisit <i>bukan</i> cincin.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2 · PENJELAJAH ============ -->
+      <section class="blk" id="penjelajah">
+        <div class="sec-head"><span class="no">2</span><h2>Penjelajah model cincin</h2></div>
+        <p class="sec-sub">Sembilan model pilihan dari prototipe riset — lima cincin dan empat struktur <b>sekuensial</b> Islahi — ditampilkan persis sebagaimana skemanya diusulkan sumbernya. Pada model cincin, batang yang sejajar warnanya adalah pasangan cermin dan batang berbingkai emas adalah poros; model sekuensial tidak bercermin — bagian-bagiannya berjalan berurutan tanpa poros. <b>Klik satu batang</b> untuk membaca tema dan catatannya.</p>
+        <div class="tabs" role="tablist" aria-label="Pilih model" id="modelTabs"></div>
+        <div class="card model-head" id="modelHead"></div>
+        <div class="explorer-grid">
+          <div class="card mirror" id="mirrorBox" role="tabpanel" aria-label="Diagram batang cermin"></div>
+          <div class="card detail" id="segDetail" aria-live="polite"></div>
+        </div>
+
+        <div class="subhead" id="maryam">
+          <h3>Satu surah, banyak bacaan: QS Maryam (19)</h3>
+          <p>Tidak ada surah yang memperlihatkan perbedaan antar-sarjana sejelas Maryam. Untuk satu surah yang sama, para sarjana mengajukan skema yang tidak saling cocok — cincin, dua bagian, tiga sekuens, sampai penolakan eksplisit terhadap cincin. Lab mencatat semuanya, masing-masing dengan statusnya:</p>
+        </div>
+        <div class="schemes">
+          <article class="card scheme">
+            <div><div class="meta">2006 · Skema refrain</div><h3>Gökkir</h3></div>
+            <span class="badge badge-val">TERVALIDASI</span>
+            <p>Membaca surah lewat refrain nama <i>ar-Raḥmān</i>: kata itu muncul <b>16 kali dalam tubuh surah</b> (17 kali termasuk basmalah) — hitungan yang telah diverifikasi lab terhadap teks mushaf. Atribusi skema ini terverifikasi dari sumbernya.</p>
+          </article>
+          <article class="card scheme">
+            <div><div class="meta">Dua bagian · belahan 65|66</div><h3>Neuwirth</h3></div>
+            <span class="badge badge-draf">DRAF</span>
+            <p>Surah dibelah dua pada ayat 65|66 — bukan cincin, melainkan dua bagian besar. Lab mengenal skema ini melalui Toorawa (2011); teks asli Neuwirth (<i>Studien</i>) sedang diminta lewat peminjaman antarperpustakaan.</p>
+          </article>
+          <article class="card scheme">
+            <div><div class="meta">2020 · 16 seksi · 2 bagian · bukan cincin</div><h3>Abdel Haleem</h3></div>
+            <span class="badge badge-draf">DRAF</span>
+            <p><i>Journal of Qur'anic Studies</i> 22.2 (2020): surah dibaca sebagai 16 seksi dalam dua bagian, dengan tema inti <i>raḥma</i> (kasih sayang) dan maksud menghibur Nabi Muhammad — secara eksplisit <b>bukan</b> komposisi cincin dan tanpa pusat tunggal. Atribusinya terverifikasi (artikel dibaca penuh dari naskah penulis, SOAS); skemanya tetap berstatus draf.</p>
+          </article>
+          <article class="card scheme">
+            <div><div class="meta">2024 · Tiga sekuens</div><h3>Cuypers &amp; Zahniser</h3></div>
+            <span class="badge badge-draf">DRAF</span>
+            <p>Membagi surah menjadi tiga sekuens besar: <b>1–63 / 64–74 / 75–98</b>. Tercatat di prototipe sebagai varian draf di samping skema-skema lain untuk surah ini.</p>
+          </article>
+          <article class="card scheme">
+            <div><div class="meta">Cincin · pusat 19:13b</div><h3>“Heavenly Order”</h3></div>
+            <span class="badge badge-draf">DRAF</span>
+            <p>Bacaan cincin dengan pusat pada ayat <b>19:13b</b> — kata <i>taqiyya</i> di dalam kisah Yahya — disertai inventaris struktur mikro berlapis: cincin-cincin kecil di dalam segmen-segmennya.</p>
+          </article>
+          <article class="card scheme">
+            <div><div class="meta">Sub-cincin · ayat 2–11</div><h3>Zakaria</h3></div>
+            <span class="badge badge-draf">DRAF</span>
+            <p>Cincin kecil di dalam surah: kisah Zakaria (ayat 2–11) dibaca sebagai cincin tersendiri, dengan pusat pada <b>ayat 6</b>.</p>
+          </article>
+        </div>
+        <p class="axis-note" style="margin-top:14px;">Perbedaan ini bukan kegagalan — ia peta jujur keadaan risetnya. Status tiap skema hanya naik bila sumber primernya selesai dibaca lab.</p>
+      </section>
+
+      <!-- ============ 3 · SARANG LEBAH ============ -->
+      <section class="blk" id="sarang">
+        <div class="sec-head"><span class="no">3</span><h2>Sarang lebah 114 surah</h2></div>
+        <p class="sec-sub">Susunan heksagonal ini mengikuti gagasan Zubair Safi dalam <i>The Geometry of the Quran</i>: 114 surah dibagi ke dalam <b>19 sel heksagon, masing-masing berisi 6 surah</b> berurutan. Warna tiap surah di sini menunjukkan <b>kelompok Islahi</b>-nya — tujuh kelompok surah menurut Amin Ahsan Islahi dalam <i>Tadabbur-i Qur'an</i>. Sel berbingkai emas menandai surah yang memiliki model cincin di prototipe riset. Susunan heksagon ini sendiri bersifat <b>eksploratif</b>: sebuah cara melihat keseluruhan mushaf dalam satu pandangan.</p>
+        <div class="honey-filters" role="group" aria-label="Saring sarang lebah">
+          <span class="flabel">Saring:</span>
+          <button type="button" data-gfilter="all" aria-pressed="true">Semua surah</button>
+          <button type="button" data-gfilter="0" aria-pressed="false">Kelompok I</button>
+          <button type="button" data-gfilter="1" aria-pressed="false">Kelompok II</button>
+          <button type="button" data-gfilter="2" aria-pressed="false">Kelompok III</button>
+          <button type="button" data-gfilter="3" aria-pressed="false">Kelompok IV</button>
+          <button type="button" data-gfilter="4" aria-pressed="false">Kelompok V</button>
+          <button type="button" data-gfilter="5" aria-pressed="false">Kelompok VI</button>
+          <button type="button" data-gfilter="6" aria-pressed="false">Kelompok VII</button>
+          <button type="button" id="modelOnlyBtn" aria-pressed="false">Hanya yang bermodel cincin</button>
+        </div>
+        <p class="filter-count" id="filterCount" aria-live="polite"></p>
+        <div class="honey-grid">
+          <div>
+            <div class="card honeybox"><div id="honeySvg"></div></div>
+            <div class="surah-picker">
+              <label for="surahSelect">Pilih surah:</label>
+              <select id="surahSelect" aria-label="Pilih surah"></select>
+            </div>
+            <div class="card ring-note" style="margin-top:16px;"><b>Cara membaca:</b> baca sel dari kiri ke kanan, atas ke bawah. Sel 1 berisi surah 1–6, sel 2 berisi 7–12, dan seterusnya sampai sel 19 berisi surah 109–114. Klik heksagon kecil atau gunakan pemilih di atas untuk melihat rincian surah. Tombol saringan di atas peta menyorot satu kelompok Islahi, atau hanya surah-surah yang berbingkai emas.</div>
+          </div>
+          <div>
+            <div class="card surah-detail" id="surahDetail" aria-live="polite"></div>
+            <div class="card" style="padding:20px 22px; margin-top:16px;">
+              <h3 style="font-size:18px; margin-bottom:10px;">Tujuh kelompok Islahi</h3>
+              <div class="group-legend" id="groupLegend"></div>
+              <p style="font-size:14px; color:var(--ink-soft); margin:12px 0 0;">Islahi membaca mushaf sebagai tujuh kelompok; tiap kelompok memiliki poros temanya sendiri (<i>ʿamūd</i>) dan umumnya tersusun dari pasangan-pasangan surah. Bingkai tujuh kelompok ini berstatus <span class="badge badge-val">TERVALIDASI</span> sebagai lapisan — dibaca langsung dari <i>Tadabbur-i Qur'an</i> terjemahan Inggris Saleem.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4 · LAPISAN ============ -->
+      <section class="blk" id="lapisan">
+        <div class="sec-head"><span class="no">4</span><h2>Tujuh lapis munasabah antar-surah</h2></div>
+        <p class="sec-sub">Geometri tidak berhenti di dalam satu surah. Tradisi <i>munāsabah</i> — ilmu keterkaitan ayat dan surah — membaca juga hubungan <b>antar</b>-surah: mengapa surah ini diletakkan sesudah surah itu. Lab ini menyusun tujuh lapisan bacaan tersebut, masing-masing dengan status validasinya sendiri. Lima lapisan teratas terverifikasi sebagai lapisan; dua lapisan terbawah masih draf.</p>
+        <div class="layers">
+          <article class="card layer">
+            <div class="who">Lapisan 1 · Islahi</div>
+            <h3>Tujuh kelompok &amp; pasangan surah <span class="badge badge-val">TERVALIDASI</span></h3>
+            <p>Amin Ahsan Islahi, <i>Tadabbur-i Qur'an</i>: mushaf terbagi tujuh kelompok (I: 1–5 · II: 6–9 · III: 10–24 · IV: 25–33 · V: 34–49 · VI: 50–66 · VII: 67–114), tiap kelompok berporos pada satu tema (<i>ʿamūd</i>). Di dalamnya, <b>41 pasangan surah eksplisit + 7 suplemen</b> terverifikasi dari teks edisi Inggris — termasuk koreksi atas daftar sekunder: 109–110 ternyata <i>bukan</i> pasangan eksplisit, dan pasangan 4–5 ditolak.</p>
+          </article>
+          <article class="card layer">
+            <div class="who">Lapisan 2 · Al-Suyuti</div>
+            <h3>Tanasuq al-Durar: kaitan antar-surah <span class="badge badge-val">TERVALIDASI</span></h3>
+            <p>Jalaluddin al-Suyuti menjelaskan, satu per satu, mengapa tiap surah menyambung ke surah berikutnya — <b>113 kaitan</b> dari Al-Fatihah sampai An-Nas. Isi kaitan terverifikasi dari edisi Dar al-Fadilah 2002: 112 dari 113 pasangan terbaca dari sumber primer, dengan pengecualian tercatat — antara lain kaitan 49→50 yang memang tidak berisi penjelasan.</p>
+          </article>
+          <article class="card layer wide">
+            <div class="who">Lapisan 3 · Al-Suyuti</div>
+            <h3>Marasid al-Matali': bingkai awal–akhir <span class="badge badge-val">TERVALIDASI</span></h3>
+            <p>Untuk tiap surah, al-Suyuti menunjukkan gema antara <i>maṭlaʿ</i> (pembuka) dan <i>maqṭaʿ</i> (penutup). Cakupan nyatanya: <b>92 dari 114 surah</b> dibahas secara substantif — 7 surah hanya berjudul tanpa isi, dan 15 surah tidak dibahas sama sekali, sebagaimana dikonfirmasi muhaqqiq edisi al-Shurbaji. Catatan kaki sang muhaqqiq yang mengisi kekosongan itu <i>tidak</i> pernah dikutip lab ini sebagai bingkai al-Suyuti.</p>
+            <div class="marasid-grid" id="marasidGrid" role="img" aria-label="Peta cakupan Marasid al-Matali': 92 surah dibahas substantif, 7 surah hanya berjudul tanpa isi, 15 surah tidak dibahas sama sekali"></div>
+            <div class="marasid-legend">
+              <div class="lg"><span class="sw mc-sub"></span><span><b>Dibahas substantif</b> — 92 surah</span></div>
+              <div class="lg"><span class="sw mc-empty"></span><span><b>Hanya judul, tanpa isi</b> — 7 surah: 86, 87, 89, 91, 92, 93, 94</span></div>
+              <div class="lg"><span class="sw mc-absent"></span><span><b>Tidak dibahas sama sekali</b> — 15 surah: 1, 95, 98, 99, 100, 101, 103, 105–111, 113</span></div>
+            </div>
+          </article>
+          <article class="card layer">
+            <div class="who">Lapisan 4 · Cuypers</div>
+            <h3>Hierarki Juz 'Amma (QS 81–114) <span class="badge badge-val">TERVALIDASI</span></h3>
+            <p>Michel Cuypers, <i>A Qur'anic Apocalypse</i>: surah-surah pendek di akhir mushaf dibaca sebagai satu hierarki konsentris besar — kelompok di dalam kelompok — dengan skema cincin tersendiri untuk banyak surah di dalamnya, dari At-Takwir (81) sampai An-Nas (114).</p>
+          </article>
+          <article class="card layer">
+            <div class="who">Lapisan 5 · Al-Biqa'i</div>
+            <h3>Rantai Nazm al-Durar, QS 81–86 <span class="badge badge-val">TERVALIDASI</span></h3>
+            <p>Burhanuddin al-Biqa'i, <i>Nazm al-Durar fi Tanasub al-Ayat wa al-Suwar</i>: rantai keterkaitan berurutan antar-surah — tiap surah diikatkan pada maksud surah sebelumnya — yang di lapisan ini diekstrak dan diverifikasi untuk rangkaian QS 81–86.</p>
+          </article>
+          <article class="card layer">
+            <div class="who">Lapisan 6 · Al-Gharnathi</div>
+            <h3>Rantai al-Burhan, 113 kaitan <span class="badge badge-draf">DRAF</span></h3>
+            <p>Abu Ja'far Ibn al-Zubayr al-Gharnathi (w. 708 H), <i>al-Burhan fi Tanasub Suwar al-Qur'an</i>: rantai lengkap 113 kaitan (1→2 sampai 113→114) telah diekstrak dari teks Shamela edisi Sha'bani — 112 kaitan dengan atribusi terverifikasi per kaitan, 1 kaitan (84→85) masih draf. Ringkasan isi tiap kaitan di lab ini adalah ringkasan lab dan berstatus draf.</p>
+          </article>
+          <article class="card layer wide">
+            <div class="who">Lapisan 7 · Al-Biqa'i</div>
+            <h3>Pasangan Maryam ↔ asy-Syura (QS 19↔42) <span class="badge badge-draf">DRAF</span></h3>
+            <p>Al-Biqa'i membaca QS Maryam dan QS asy-Syura sebagai dua surah yang saling mengikat dalam satu lingkaran tema — pasangan jarak jauh yang melintasi mushaf, bukan tetangga berurutan. Lapisan ini masih berstatus draf sebagai lapisan: kutipan primernya sedang dilengkapi, dan QS 42 baru terbaca penuh belakangan ini (rantai 42:10–50 selesai diekstrak; tidak ditemukan skema cincin di dalamnya, dan Maryam tidak disebut sekali pun pada rentang tersebut).</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 5 · VALIDASI ============ -->
+      <section class="blk" id="validasi">
+        <div class="sec-head"><span class="no">5</span><h2>Lapis validasi: mana yang sudah pasti, mana yang masih usulan</h2></div>
+        <p class="sec-sub">Setiap klaim di lab ini dipisah dua: <b>teks ayat</b> yang dirujuk — mengikuti mushaf standar — dan <b>pemetaan struktural</b> — usulan bacaan seorang sarjana. Yang kedua selalu berlabel, dan labelnya hanya naik setelah sumber primernya dibaca langsung dan diperiksa.</p>
+        <div class="val-grid">
+          <div class="card val-card"><span class="badge badge-val">TERVALIDASI</span><h3>Sudah dibaca dari sumbernya</h3><p>Atribusi dan/atau skemanya telah diperiksa langsung pada sumber primer — buku atau artikel aslinya — bukan dari kutipan sekunder. Contoh: skema Al-Fatihah Farrin 2014 dan cincin Yusuf Qureshi 2017.</p></div>
+          <div class="card val-card"><span class="badge badge-draf">DRAF</span><h3>Usulan yang belum tuntas diperiksa</h3><p>Skemanya tercatat dari literatur, tetapi sumber primernya belum dibaca langsung, halamannya belum terkonfirmasi, atau pemeriksaannya belum selesai. Model draf tetap ditampilkan — dengan labelnya — agar pembaca tahu persis statusnya.</p></div>
+          <div class="card val-card"><span class="badge badge-disp">DIPERSELISIHKAN</span><h3>Sarjana tidak sepakat</h3><p>Untuk sejumlah surah, para sarjana mengajukan pusat atau pembagian yang berbeda — misalnya pusat Al-Kahf dan Al-Mulk — atau menolak skema cincinnya sama sekali. Lab mencatat semua pihak, bukan memilih pemenang secara diam-diam.</p></div>
+        </div>
+        <div class="card caution"><b>Catatan kejujuran ilmiah:</b> Nicolai Sinai (2017) memperingatkan bahwa banyak skema cincin dinilai arbitrer — pola bisa “ditemukan” di teks mana pun bila pembaca cukup bebas memotong dan memasangkan. Lab ini menerima peringatan itu sebagai disiplin kerja: pasangan harus ditopang kesamaan kata, tema, atau adegan yang dapat ditunjukkan pada teksnya, dan status setiap model tidak pernah dinaikkan tanpa pembacaan sumber primer.</div>
+      </section>
+
+      <!-- ============ 6 · TOKOH ============ -->
+      <section class="blk" id="sumber">
+        <div class="sec-head"><span class="no">6</span><h2>Tokoh &amp; sumber utama</h2></div>
+        <p class="sec-sub">Model-model di lab ini bukan temuan lab sendiri — semuanya usulan para sarjana, klasik dan modern, yang dicatat dengan atribusinya masing-masing.</p>
+        <div class="scholars">
+          <article class="card scholar"><h3>Raymond Farrin</h3><div class="work">Structure and Qur'anic Interpretation (2014)</div><p>Skema cincin Al-Fatihah, Al-Baqarah tujuh bagian (dengan varian sembilan bagian, 2010), Ali 'Imran, An-Nisa', dan banyak surah lain; juga peta pasangan &amp; kelompok surah di Appendix B–C bukunya.</p></article>
+          <article class="card scholar"><h3>Michel Cuypers</h3><div class="work">The Banquet · A Qur'anic Apocalypse</div><p>Retorika Semit dan skema konsentris untuk Juz 'Amma (QS 81–114) serta sejumlah surah lain — sekaligus penolak skema kiasmus QS 112 yang pernah diusulkan orang lain.</p></article>
+          <article class="card scholar"><h3>Amin Ahsan Islahi</h3><div class="work">Tadabbur-i Qur'an</div><p>Kerangka tujuh kelompok surah dan pasangan-pasangan surah, meneruskan gagasan <i>naẓm</i> gurunya, Hamiduddin Farahi — kerangka berurutan, bukan cincin.</p></article>
+          <article class="card scholar"><h3>Jalaluddin al-Suyuti</h3><div class="work">Tanasuq al-Durar · Marasid al-Matali'</div><p>Dua karya munasabah klasik: kaitan antar-surah satu per satu, dan bingkai gema pembuka–penutup untuk 92 surah.</p></article>
+          <article class="card scholar"><h3>Burhanuddin al-Biqa'i</h3><div class="work">Nazm al-Durar fi Tanasub al-Ayat wa al-Suwar</div><p>Tafsir munasabah paling sistematis dari era klasik: maksud tiap surah dan ikatannya dengan surah sebelum dan sesudahnya, termasuk pasangan jarak jauh 19↔42.</p></article>
+          <article class="card scholar"><h3>Abu Ja'far al-Gharnathi</h3><div class="work">al-Burhan fi Tanasub Suwar al-Qur'an</div><p>Ibn al-Zubayr al-Gharnathi (w. 708 H): rantai keterkaitan berurutan seluruh mushaf, 113 kaitan dari surah ke surah.</p></article>
+          <article class="card scholar"><h3>Jawad Qureshi</h3><div class="work">Ring composition QS Yusuf (2017)</div><p>Skema cincin Surah Yusuf yang atribusinya terverifikasi penuh di lab ini — mimpi di pembuka dijawab takwil mimpi di penutup, mengelilingi blok tengah perjalanan Yusuf dari sumur ke istana.</p></article>
+          <article class="card scholar"><h3>Mustansir Mir · Nicolai Sinai</h3><div class="work">Coherence in the Qur'an (1986) · kritik 2017</div><p>Mir menjadi saksi sekunder penting bagi kerangka Islahi–Farahi; Sinai adalah penyeimbang kritis lab ini — pengingat permanen bahwa tidak semua cincin yang terlihat itu nyata.</p></article>
+          <article class="card scholar"><h3>Zubair Safi</h3><div class="work">The Geometry of the Quran</div><p>Pengusul susunan sarang lebah: 114 surah dalam 19 heksagon berisi enam surah — tata letak yang dipakai Bagian 3 halaman ini.</p></article>
+        </div>
+      </section>
+
+      <!-- ============ 7 · ISTILAH ============ -->
+      <section class="blk" id="istilah">
+        <div class="sec-head"><span class="no">7</span><h2>Istilah kunci</h2></div>
+        <p class="sec-sub">Enam istilah yang dipakai berulang di halaman ini — cukup untuk mengikuti seluruh bacaan lab.</p>
+        <div class="gloss">
+          <article class="card term"><h3>Komposisi cincin (kiasmus)</h3><p>Susunan teks yang bercermin: paruh pertama berjalan A → B → C, lalu paruh kedua menjawabnya terbalik C′ → B′ → A′, mengelilingi satu poros di tengah.</p></article>
+          <article class="card term"><h3>Poros</h3><p>Titik balik di tengah cincin. Dalam banyak skema, di sinilah pesan pusat surah diletakkan — bukan di awal atau di akhir.</p></article>
+          <article class="card term"><h3>Munāsabah</h3><p>Ilmu keterkaitan ayat dan surah: mengapa ayat ini mengikuti ayat itu, dan mengapa surah ini diletakkan sesudah surah itu. Tradisi klasiknya diwakili al-Biqa'i, al-Suyuti, dan al-Gharnathi.</p></article>
+          <article class="card term"><h3>Naẓm</h3><p>Gagasan bahwa susunan mushaf itu sendiri bermakna dan utuh — bukan sekadar urutan. Dikembangkan oleh Hamiduddin Farahi dan muridnya, Amin Ahsan Islahi.</p></article>
+          <article class="card term"><h3>ʿAmūd</h3><p>Tema poros yang mengikat satu kelompok surah dalam kerangka tujuh kelompok Islahi — benang merah yang membuat surah-surah sekelompok saling menjawab.</p></article>
+          <article class="card term"><h3>Maṭlaʿ &amp; maqṭaʿ</h3><p>Pembuka dan penutup surah. Gema kata dan tema di antara keduanya — “bingkai” surah — adalah bahan kajian <i>Marasid al-Matali'</i> karya al-Suyuti.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <h2>Tentang lab ini</h2>
+        <p><b>geometryqu</b> adalah pintu baca publik untuk prototipe geometri dari <b>Lab Korpus Al-Qur'an</b> — proyek korpus Al-Qur'an beranotasi multilapis berbahasa Indonesia, dengan perbandingan tafsir Hamka, Quraish Shihab, dan Kemenag. Halaman ini menampilkan sembilan model pilihan secara utuh; prototipe risetnya memuat 123 model beserta tabel validasi lengkapnya. Seluruh standar, dossier, dan keputusan validasi lab terdokumentasi terbuka di repositori <i>nazm-corpus</i>.</p>
+        <div class="foot-links">
+          <a href="https://github.com/Sayyidaladam/nazm-corpus" target="_blank" rel="noopener">Repositori nazm-corpus di GitHub ↗</a>
+          <a href="#cincin">Apa itu komposisi cincin</a>
+          <a href="#penjelajah">Penjelajah model</a>
+          <a href="#validasi">Lapis validasi</a>
+          <a href="#maryam">Perbandingan skema QS Maryam</a>
+          <a href="#istilah">Istilah kunci</a>
+        </div>
+        <p style="margin-top:18px; font-size:13.5px; color:#9db8ab;">Teks ayat mengikuti mushaf standar. Terjemahan segmen Al-Fatihah mengikuti Kemenag 2019. Status model per Desember 2026, mengikuti keputusan validasi lab (§9A standar korpus).</p>
+      </div>
+    </footer>
+
+    <script>
+      /* ================= RING EXPLAINER ================= */
+      (function(){
+        var svg = document.getElementById('ringSvg');
+        var NS = 'http://www.w3.org/2000/svg';
+        // stacked bar representation: A B C POROS C' B' A'
+        var rows = [
+          {lab:'A', pair:'A', color:'var(--pair-a)', depth:0, txt:'Pembuka'},
+          {lab:'B', pair:'B', color:'var(--pair-b)', depth:1, txt:'Pengembangan'},
+          {lab:'C', pair:'C', color:'var(--pair-c)', depth:2, txt:'Mendekati pusat'},
+          {lab:'POROS', pair:'P', color:'var(--gold)', depth:3, txt:'Titik balik'},
+          {lab:'C′', pair:'C', color:'var(--pair-c)', depth:2, txt:'Jawaban bagi C'},
+          {lab:'B′', pair:'B', color:'var(--pair-b)', depth:1, txt:'Jawaban bagi B'},
+          {lab:'A′', pair:'A', color:'var(--pair-a)', depth:0, txt:'Penutup — menjawab A'}
+        ];
+        rows.forEach(function(r, i){
+          var y = 18 + i * 44;
+          var inset = r.depth * 34;
+          var g = document.createElementNS(NS,'g');
+          g.setAttribute('data-ringpair', r.pair);
+          var rect = document.createElementNS(NS,'rect');
+          rect.setAttribute('x', 30 + inset); rect.setAttribute('y', y);
+          rect.setAttribute('width', 340 - inset * 2); rect.setAttribute('height', 34);
+          rect.setAttribute('rx', 8);
+          rect.style.fill = r.color;
+          if (r.pair === 'P'){ rect.setAttribute('stroke','#7a5c08'); rect.setAttribute('stroke-width','1.5'); }
+          var t1 = document.createElementNS(NS,'text');
+          t1.setAttribute('x', 44 + inset); t1.setAttribute('y', y + 22);
+          t1.setAttribute('font-size','13'); t1.setAttribute('font-weight','700');
+          t1.setAttribute('fill', r.pair === 'P' ? '#1d1602' : '#ffffff');
+          t1.setAttribute('font-family','IBM Plex Mono, monospace');
+          t1.textContent = r.lab;
+          var t2 = document.createElementNS(NS,'text');
+          t2.setAttribute('x', 356 - inset); t2.setAttribute('y', y + 22);
+          t2.setAttribute('text-anchor','end');
+          t2.setAttribute('font-size','12.5');
+          t2.setAttribute('fill', r.pair === 'P' ? '#1d1602' : '#ffffff');
+          t2.textContent = r.txt;
+          g.appendChild(rect); g.appendChild(t1); g.appendChild(t2);
+          svg.appendChild(g);
+        });
+        var btns = document.querySelectorAll('[data-pairbtn]');
+        function setPair(p){
+          btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-pairbtn') === p ? 'true' : 'false'); });
+          svg.querySelectorAll('[data-ringpair]').forEach(function(g){
+            g.style.opacity = (!p || g.getAttribute('data-ringpair') === p) ? '1' : '.22';
+          });
+        }
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            var p = b.getAttribute('data-pairbtn');
+            var active = b.getAttribute('aria-pressed') === 'true';
+            setPair(active ? null : p);
+          });
+        });
+      })();
+
+      /* ================= EXPLORER DATA ================= */
+      var PAIR_COLORS = {A:'#0e7a66', B:'#b4562f', C:'#96700f', D:'#3f6390', E:'#6d4a7a', P:'#c49a2e', S:'#0e5a4c'};
+      var MODELS = [
+        {
+          id:'fatihah', tab:'QS 1 · Al-Fatihah',
+          title:'Al-Fatihah (QS 1) — dua cincin kecil + satu poros',
+          status:'val', statusTxt:'TERVALIDASI',
+          source:'Raymond Farrin, <b>Structure and Qur\'anic Interpretation</b> (2014), Bab 1. Basmalah berdiri di luar cincin sebagai pembuka — dalam penomoran Farrin surah ini 6 ayat, dan porosnya adalah ayat 4 Farrin = <b>1:5</b> dalam penomoran standar.',
+          segments:[
+            {pair:'A', lab:'Cincin 1 · A', ref:'1:2', depth:0, mirror:2, theme:'Allah, Tuhan seluruh alam', ar:'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ', note:'Sisi buka cincin kecil pertama (pujian, berbicara <i>tentang</i> Allah): pengakuan atas ketuhanan Allah atas seluruh alam — dijawab di A′ cincin yang sama (1:4) oleh kekuasaan-Nya atas Hari Pembalasan.'},
+            {pair:'A', lab:'Cincin 1 · Pusat', ref:'1:3', depth:1, centre:true, theme:'Rahmat ditekankan dua kali — Ar-Rahmān, Ar-Raḥīm', ar:'ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', note:'Pusat cincin kecil pertama menurut diagram Farrin: “Mercy stressed twice” — rahmat ditekankan dua kali di jantung blok pujian, sebelum hamba berani memohon.'},
+            {pair:'A', lab:'Cincin 1 · A′', ref:'1:4', depth:0, mirror:0, theme:'Penguasa Hari Pembalasan', ar:'مَٰلِكِ يَوْمِ ٱلدِّينِ', note:'Penutup cincin kecil pertama: Tuhan seluruh alam (1:2) adalah juga Penguasa Hari Pembalasan (1:4) — pujian selesai, dan surah siap berbalik ke porosnya.'},
+            {pair:'P', lab:'POROS', ref:'1:5', depth:2, pivot:true, theme:'Iyyāka naʿbudu wa-iyyāka nastaʿīn — ibadah & permohonan', ar:'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', note:'<b>Poros surah.</b> Diagram ringkasan Farrin menulis untuk ayat ini: “Center: Worship and Supplication”. Di sinilah arah surah berbalik: dari berbicara <i>tentang</i> Allah (cincin pujian) menjadi berbicara <i>kepada</i> Allah (cincin permohonan).'},
+            {pair:'B', lab:'Cincin 2 · A', ref:'1:6', depth:1, mirror:6, theme:'Tunjukilah kami jalan yang lurus', ar:'ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ', note:'Sisi buka cincin kedua (permohonan): satu-satunya permintaan pokok surah ini — petunjuk ke jalan yang lurus — dijawab dan dirinci di A′ (1:7c) dengan menyebut dua jalan yang harus dihindari.'},
+            {pair:'B', lab:'Cincin 2 · Pusat', ref:'1:7a–b', depth:2, centre:true, theme:'Jalan orang-orang yang Engkau beri nikmat', ar:'صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ', note:'Pusat cincin kedua: jalan yang diminta dirumuskan positif — jalan orang-orang yang diberi nikmat — sebelum dirumuskan negatif di penutup.'},
+            {pair:'B', lab:'Cincin 2 · A′', ref:'1:7c', depth:1, mirror:4, theme:'Bukan jalan yang dimurkai, bukan pula yang sesat', ar:'غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ', note:'Penutup surah sekaligus penutup cincin kedua: permintaan petunjuk (1:6) dijawab dengan batas-batasnya — bukan jalan yang dimurkai, bukan pula jalan yang sesat.'}
+          ]
+        },
+        {
+          id:'kursi', tab:'QS 2:255 · Ayat Kursi',
+          title:'Ayat Kursi (QS 2:255) — cincin sembilan frasa dalam satu ayat',
+          status:'val', statusTxt:'TERVALIDASI',
+          source:'Skema Azaiez (2013), sebagaimana dikutip Farrin (2014). Satu ayat dibaca sebagai cincin utuh: sembilan frasa tersusun simetris mengelilingi frasa poros di tengah ayat.',
+          segments:[
+            {pair:'A', lab:'A', ref:'2:255', depth:0, mirror:8, theme:'Allah — al-Ḥayy, al-Qayyūm (Maha Hidup, Maha Berdiri Sendiri)', note:'Pembuka ayat: nama dan dua sifat pokok. Dijawab di A′ oleh dua sifat penutup yang sepadan.'},
+            {pair:'B', lab:'B', ref:'2:255', depth:1, mirror:7, theme:'Tidak mengantuk, tidak tidur', note:'Penegasan negatif pertama: penjagaan Allah tanpa jeda — dijawab di B′ oleh penegasan bahwa memelihara langit dan bumi tidak memberatkan-Nya.'},
+            {pair:'C', lab:'C', ref:'2:255', depth:2, mirror:6, theme:'Milik-Nya apa yang di langit dan di bumi', note:'Kepemilikan menyeluruh atas langit dan bumi — dijawab di C′ oleh keluasan Kursi-Nya yang meliputi keduanya.'},
+            {pair:'D', lab:'D', ref:'2:255', depth:3, mirror:5, theme:'Syafaat hanya dengan izin-Nya', note:'Tidak ada perantara tanpa izin — dijawab di D′ oleh batas ilmu makhluk: mereka hanya mengetahui apa yang Dia kehendaki.'},
+            {pair:'P', lab:'POROS', ref:'2:255', depth:4, pivot:true, theme:'Dia mengetahui apa yang di depan dan di belakang mereka', note:'<b>Poros ayat:</b> ilmu Allah yang meliputi masa lalu dan masa depan makhluk — titik balik di jantung ayat terpanjang tentang ketuhanan ini.'},
+            {pair:'D', lab:'D′', ref:'2:255', depth:3, mirror:3, theme:'Ilmu makhluk hanya sebatas kehendak-Nya', note:'Pasangan D: syafaat dan ilmu sama-sama berizin — tidak ada jalan pintas menuju Allah di luar kehendak-Nya.'},
+            {pair:'C', lab:'C′', ref:'2:255', depth:2, mirror:2, theme:'Kursi-Nya meliputi langit dan bumi', note:'Pasangan C: dari kepemilikan (C) ke keluasan singgasana kekuasaan-Nya (C′) — frasa yang memberi nama pada ayat ini.'},
+            {pair:'B', lab:'B′', ref:'2:255', depth:1, mirror:1, theme:'Tidak berat bagi-Nya memelihara keduanya', note:'Pasangan B: penjagaan tanpa lelah di awal dijawab penjagaan tanpa beban di akhir.'},
+            {pair:'A', lab:'A′', ref:'2:255', depth:0, mirror:0, theme:'Penutup: al-ʿAliyy, al-ʿAẓīm (Maha Tinggi, Maha Agung)', note:'Penutup ayat: dua nama agung menjawab dua sifat pembuka (al-Ḥayy, al-Qayyūm) — cincin tertutup di dalam satu ayat.'}
+          ]
+        },
+        {
+          id:'baqarah', tab:'QS 2 · Al-Baqarah',
+          title:'Al-Baqarah (QS 2) — cincin tujuh bagian, surah terpanjang',
+          status:'val', statusTxt:'TERVALIDASI',
+          source:'Raymond Farrin (2014), tujuh bagian. Skema sembilan bagian Farrin (2010) tercatat sebagai varian terpisah berstatus <b>DRAF</b>. Poros kedua skema sama: <b>2:142–152</b>.',
+          segments:[
+            {pair:'A', lab:'A', ref:'2:1–39', depth:0, mirror:6, theme:'Pembuka: tiga golongan manusia, seruan ibadah & kisah Adam', note:'Surah dibuka dengan tiga golongan (mukmin, kafir, munafik) dan kisah manusia pertama — dijawab di A′ oleh penutup tentang golongan yang sama dan doa kaum beriman.'},
+            {pair:'B', lab:'B', ref:'2:40–112', depth:1, mirror:5, theme:'Bani Israil: nikmat, pelanggaran & kisah sapi betina', note:'Sejarah umat terdahulu: nikmat yang disambut pelanggaran. Dijawab di B′ oleh hukum-hukum bagi umat baru — umat terdahulu menjadi cermin, umat baru menjadi jawaban.'},
+            {pair:'C', lab:'C', ref:'2:113–141', depth:2, mirror:4, theme:'Sengketa ahli kitab & teladan Ibrahim', note:'Perselisihan Yahudi–Nasrani dan sosok Ibrahim sebagai jalan keluar — dijawab di C′ oleh ujian-ujian pertama umat baru dan rumusan <i>al-birr</i> (kebajikan sejati).'},
+            {pair:'P', lab:'POROS', ref:'2:142–152', depth:3, pivot:true, theme:'Kiblat baru & umat pertengahan — inti 147–148', note:'<b>Poros surah terpanjang dalam Al-Qur\'an:</b> perpindahan kiblat ke Ka\'bah dan penetapan umat Islam sebagai <i>ummatan wasaṭan</i> (umat pertengahan) — secara harfiah dan tematis berada di tengah surah.'},
+            {pair:'C', lab:'C′', ref:'2:153–177', depth:2, mirror:2, theme:'Umat baru diuji: sabar, shalat & al-birr', note:'Pasangan C: teladan Ibrahim dijawab praktik umat baru — kesabaran, shalat, dan definisi kebajikan yang melampaui arah kiblat.'},
+            {pair:'B', lab:'B′', ref:'2:178–242', depth:1, mirror:1, theme:'Hukum umat baru: qisas, puasa, haji, keluarga & harta', note:'Pasangan B: bila B berisi sejarah pelanggaran hukum oleh umat lama, B′ berisi hukum itu sendiri untuk umat baru.'},
+            {pair:'A', lab:'A′', ref:'2:243–286', depth:0, mirror:0, theme:'Penutup: jihad, infak, Ayat Kursi, ayat utang & doa Rabbana', note:'Penutup menjawab pembuka: tiga golongan kembali disinggung, Ayat Kursi berdiri di dalamnya, dan surah ditutup doa <i>Rabbana</i> — gema seruan ibadah di bagian A.'}
+          ]
+        },
+        {
+          id:'yusuf', tab:'QS 12 · Yusuf',
+          title:'Yusuf (QS 12) — cincin kisah terbaik',
+          status:'val', statusTxt:'TERVALIDASI',
+          source:'Jawad Qureshi (2017). Kisah tunggal yang utuh dalam satu surah — dan tersusun sebagai cincin: mimpi pembuka dijawab takwilnya di penutup.',
+          segments:[
+            {pair:'A', lab:'A', ref:'12:1–3', depth:0, mirror:6, theme:'Pembuka: Al-Kitab & kisah terbaik (aḥsan al-qaṣaṣ)', note:'Surah memperkenalkan dirinya sebagai kisah terbaik yang diwahyukan — dijawab di A′ oleh penegasan penutup bahwa kisah ini berita gaib dan pelajaran bagi orang berakal.'},
+            {pair:'B', lab:'B', ref:'12:4–6', depth:1, mirror:5, theme:'Mimpi sebelas bintang & nasihat Ya\'qub', note:'Mimpi Yusuf kecil: sebelas bintang, matahari, dan bulan sujud kepadanya. Dijawab di B′ oleh tibanya keluarga di Mesir dan sujud yang menjadi takwil mimpi itu.'},
+            {pair:'C', lab:'C', ref:'12:7–18', depth:2, mirror:4, theme:'Konspirasi saudara: sumur & kemeja berdusta', note:'Saudara-saudara membuang Yusuf ke sumur dan membawa kemeja berlumur darah palsu — dijawab di C′ oleh kedatangan saudara yang sama, kini mengemis, dan terbukanya identitas Yusuf.'},
+            {pair:'D', lab:'D — blok tengah', ref:'12:19–57', depth:3, pivot:true, theme:'Dari sumur ke istana — poros: mimpi raja (43–44)', note:'<b>Blok tengah sekaligus poros kisah:</b> perjalanan Yusuf dari sumur, rumah al-\'Aziz, penjara, sampai takwil mimpi raja (43–44) yang membalikkan nasibnya — dan seluruh surah.'},
+            {pair:'C', lab:'C′', ref:'12:58–98', depth:2, mirror:2, theme:'Saudara datang mengemis & Yusuf membuka diri', note:'Pasangan C: konspirasi masa kecil dijawab rekonsiliasi masa dewasa; kemeja berdusta dijawab kemeja penyembuh penglihatan Ya\'qub.'},
+            {pair:'B', lab:'B′', ref:'12:99–101', depth:1, mirror:1, theme:'Keluarga tiba, sujud & doa Yusuf', note:'Pasangan B: mimpi ayat 4 menjadi kenyataan — ayah, ibu, dan sebelas saudara sujud; Yusuf menutup dengan doa, bukan dendam.'},
+            {pair:'A', lab:'A′', ref:'12:102–111', depth:0, mirror:0, theme:'Penutup: berita gaib & pelajaran bagi yang berakal', note:'Penutup menjawab pembuka: “kisah terbaik” kini dinyatakan sebagai berita gaib dan <i>\'ibrah</i> (pelajaran) — cincin tertutup.'}
+          ]
+        },
+        {
+          id:'kahf', tab:'QS 18 · Al-Kahf',
+          title:'Al-Kahf (QS 18) — delapan segmen, pusat berpasangan',
+          status:'draf', statusTxt:'DRAF',
+          source:'Skema delapan segmen “Heavenly Order” — berstatus <b>DRAF</b> di lab ini. Yang sudah <b>TERVALIDASI</b> adalah bingkainya: gema pembuka–penutup 18:1 ↔ 18:109–110. Ayat 18:56 tercatat sebagai saksi pusat tandingan yang masih dibahas.',
+          segments:[
+            {pair:'A', lab:'A', ref:'18:1–8', depth:0, mirror:7, theme:'Prolog: Al-Kitab, peringatan & perhiasan bumi', note:'Pembuka: pujian atas diturunkannya Kitab dan peringatan bahwa perhiasan bumi hanyalah ujian — dijawab epilog A′ tentang hari pertemuan.'},
+            {pair:'B', lab:'B', ref:'18:9–26', depth:1, mirror:6, theme:'Kisah 1: Ashabul Kahf — ujian iman', note:'Pemuda gua mempertahankan iman di tengah penguasa zalim — dijawab di B′ oleh dua perjalanan ujian ilmu dan kekuasaan (Musa–Khidr dan Dzulqarnain).'},
+            {pair:'C', lab:'C', ref:'18:27–31', depth:2, mirror:5, theme:'Selingan 1: bersabar bersama orang miskin yang berdoa', note:'Perintah bersabar bersama kaum beriman yang papa — dijawab di C′ oleh peringatan tentang manusia yang gemar membantah dan negeri yang dibinasakan.'},
+            {pair:'D', lab:'D · Pusat I', ref:'18:32–44', depth:3, centre:true, theme:'Kisah 2: dua kebun — ujian harta', note:'<b>Pusat I dari pasangan pusat D/D′:</b> pemilik kebun yang sombong kehilangan segalanya — ujian harta di jantung surah.'},
+            {pair:'D', lab:'D′ · Pusat II', ref:'18:45–53', depth:3, centre:true, theme:'Perumpamaan dunia fana & Iblis menolak sujud', note:'<b>Pusat II:</b> dunia diumpamakan tanaman yang mengering lalu diterbangkan angin, dan kisah Iblis — pasangan pusat ini masih berstatus draf, dengan 18:56 sebagai saksi tandingan.'},
+            {pair:'C', lab:'C′', ref:'18:54–59', depth:2, mirror:3, theme:'Selingan 2: manusia gemar membantah & negeri binasa', note:'Pasangan C: selingan perintah sabar dijawab selingan peringatan kehancuran.'},
+            {pair:'B', lab:'B′', ref:'18:60–99', depth:1, mirror:1, theme:'Musa–Khidr (60–82) & Dzulqarnain (83–98) — ujian ilmu & kuasa', note:'Pasangan B: satu kisah ujian iman dijawab dua kisah ujian yang lebih besar — ilmu yang tersembunyi dan kekuasaan yang adil. Di dalam rentang ini, pemasangan 60–82 ↔ 83–98 sendiri masih diperdebatkan antar-sarjana.'},
+            {pair:'A', lab:'A′', ref:'18:100–110', depth:0, mirror:0, theme:'Epilog: neraka diperlihatkan & janji pertemuan (109–110)', note:'Penutup menjawab prolog: “Katakanlah: sekiranya lautan menjadi tinta bagi kalimat Tuhanku…” (18:109) — bingkai 18:1 ↔ 18:109–110 inilah bagian model yang berstatus TERVALIDASI.'}
+          ]
+        },
+        {
+          id:'hadid', tab:'QS 57 · Al-Hadid — Islahi', seq:true,
+          title:'Al-Hadid (QS 57) — struktur sekuensial Islahi: sembilan bagian berurutan',
+          status:'val', statusTxt:'TERVALIDASI',
+          source:'Amin Ahsan Islahi, <b>Tadabbur-i Qur\'an</b> (terj. Inggris Shehzad Saleem), “Analysis of the Discourse” (hlm. 175–176) — dibaca penuh dari sumbernya, 2 Desember 2026; atribusi <b>TERVALIDASI</b>. Ini <b>bukan</b> cincin: sembilan bagian berjalan berurutan, tanpa pasangan cermin dan tanpa ayat pusat. Islahi juga menyatakan QS 57 pasangan QS 56 — akhir 56 (<i>fa-sabbiḥ</i>) menyambung ke awal 57 (<i>sabbaḥa</i>). Empat model cincin Heavenly Order untuk surah ini tetap berstatus <b>DRAF</b> secara terpisah.',
+          segments:[
+            {pair:'S', lab:'S1', ref:'57:1–6', depth:0, theme:'Sifat-sifat Allah & tasbih semesta', ar:'سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ', note:'Bagian pembuka menetapkan tauhid rububiyah — Allah Yang Awal dan Yang Akhir, Yang Zahir dan Yang Batin, Pencipta langit dan bumi — sebagai landasan seluruh surah.'},
+            {pair:'S', lab:'S2', ref:'57:7–10', depth:0, theme:'Janji “dengar dan taat”: beriman & berinfak', ar:'ءَامِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَأَنفِقُوا۟ مِمَّا جَعَلَكُم مُّسْتَخْلَفِينَ فِيهِ', note:'Keutamaan orang yang berinfak dan berjuang sebelum Penaklukan Makkah (ayat 10) menjadi tolok ukur keimanan — tema yang kembali pada Bagian 3 (pinjaman baik) dan Bagian 5.'},
+            {pair:'S', lab:'S3', ref:'57:11–15', depth:0, theme:'Pinjaman yang baik menjadi cahaya; munafik kehabisan cahaya', ar:'مَّن ذَا ٱلَّذِى يُقْرِضُ ٱللَّهَ قَرْضًا حَسَنًا فَيُضَٰعِفَهُۥ لَهُۥ وَلَهُۥٓ أَجْرٌ كَرِيمٌ', note:'Cahaya orang mukmin bersinar di hadapan dan di kanan mereka (12); orang munafik memohon sebagian cahaya itu, lalu sebuah dinding berpintu ditegakkan di antara keduanya (13–14) dan tebusan ditolak (15).'},
+            {pair:'S', lab:'S4', ref:'57:16–17', depth:0, theme:'Teguran: hati orang beriman yang mulai mengeras', ar:'أَلَمْ يَأْنِ لِلَّذِينَ ءَامَنُوٓا۟ أَن تَخْشَعَ قُلُوبُهُمْ لِذِكْرِ ٱللَّهِ وَمَا نَزَلَ مِنَ ٱلْحَقِّ', note:'Bagian pendek yang berdiri sendiri ini mendukung jeda 15|16 — konvergen dengan bacaan al-Biqa\'i atas 57:16 dan segmentasi Quran Architecture; dicatat sebagai konvergensi, bukan saksi penentu.'},
+            {pair:'S', lab:'S5', ref:'57:18–19', depth:0, theme:'Sedekah & pinjaman baik: balasan berlipat, cahaya para ṣiddīqīn', ar:'إِنَّ ٱلْمُصَّدِّقِينَ وَٱلْمُصَّدِّقَٰتِ وَأَقْرَضُوا۟ ٱللَّهَ قَرْضًا حَسَنًا يُضَٰعَفُ لَهُمْ وَلَهُمْ أَجْرٌ كَرِيمٌ', note:'Balasan berlipat bagi pemberi sedekah dan peminjam baik (18); orang beriman disebut ṣiddīqīn dan syuhada\' yang berhak atas pahala dan cahaya mereka (19) — cahaya yang berpasangan dengan Bagian 3.'},
+            {pair:'S', lab:'S6', ref:'57:20–21', depth:0, theme:'Kesenangan dunia vs surga seluas langit dan bumi', ar:'ٱعْلَمُوٓا۟ أَنَّمَا ٱلْحَيَوٰةُ ٱلدُّنْيَا لَعِبٌ وَلَهْوٌ وَزِينَةٌ وَتَفَاخُرٌۢ بَيْنَكُمْ وَتَكَاثُرٌ فِى ٱلْأَمْوَٰلِ وَٱلْأَوْلَٰدِ', note:'Dunia diumpamakan hujan yang menumbuhkan tanaman lalu mengering dan hancur (20); seruannya: berlomba-lombalah menuju ampunan dan surga yang luasnya seluas langit dan bumi (21).'},
+            {pair:'S', lab:'S7', ref:'57:22–24', depth:0, theme:'Takdir ilahi: musibah tertulis sebelum terjadi', ar:'مَآ أَصَابَ مِن مُّصِيبَةٍ فِى ٱلْأَرْضِ وَلَا فِىٓ أَنفُسِكُمْ إِلَّا فِى كِتَٰبٍ مِّن قَبْلِ أَن نَّبْرَأَهَآ', note:'Setiap musibah telah tertulis dalam Kitab sebelum terjadi (22) — dasar perintah agar tidak bersedih atas yang luput dan tidak sombong atas yang diberi (23), serta celaan bagi yang kikir (24).'},
+            {pair:'S', lab:'S8', ref:'57:25–27', depth:0, theme:'Rasul, Kitab, neraca & besi; bantahan rahbāniyyah', ar:'لَقَدْ أَرْسَلْنَا رُسُلَنَا بِٱلْبَيِّنَٰتِ وَأَنزَلْنَا مَعَهُمُ ٱلْكِتَٰبَ وَٱلْمِيزَانَ لِيَقُومَ ٱلنَّاسُ بِٱلْقِسْطِ', note:'Para rasul diutus dengan bukti nyata, Kitab, dan neraca keadilan, dan besi diturunkan (25); bagian ini ditutup bantahan atas rahbāniyyah — kependetaan yang diada-adakan para pengikut Isa (27).'},
+            {pair:'S', lab:'S9', ref:'57:28–29', depth:0, theme:'Seruan terakhir: takwa & iman; karunia di tangan Allah', ar:'يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَءَامِنُوا۟ بِرَسُولِهِۦ يُؤْتِكُمْ كِفْلَيْنِ مِن رَّحْمَتِهِۦ', note:'Penutup surah: dua bagian rahmat dan cahaya untuk berjalan bagi yang bertakwa dan beriman kepada Rasul (28), dan penegasan bahwa karunia seluruhnya berada di tangan Allah (29).'}
+          ]
+        },
+        {
+          id:'mursalat', tab:'QS 77 · Al-Mursalat — Islahi', seq:true,
+          title:'Al-Mursalat (QS 77) — struktur sekuensial Islahi: sembilan bagian & refrain',
+          status:'val', statusTxt:'TERVALIDASI',
+          source:'Amin Ahsan Islahi, <b>Tadabbur-i Qur\'an</b> (terj. Inggris Shehzad Saleem), “Analysis of the Discourse” — dibaca penuh dari sumbernya, 2 Desember 2026; atribusi <b>TERVALIDASI</b>. <b>Bukan</b> cincin: sembilan bagian berurutan. Tujuh bagian tengah berakhir tepat pada ayat refrain <i>waylun yawma\'idhin li-l-mukadhdhibīn</i> (“celakalah pada hari itu para pendusta”) — konvergen dengan segmentasi berbasis refrain yang sudah ada di prototipe. Islahi menyamakan QS 77 dengan QS 51 (tema & sumpah angin) dan QS 55 (gaya & ayat berulang).',
+          segments:[
+            {pair:'S', lab:'S1', ref:'77:1–7', depth:0, theme:'Sumpah angin: yang dijanjikan pasti terjadi', ar:'وَٱلْمُرْسَلَٰتِ عُرْفًا', note:'Sumpah beruntun atas angin yang diutus (mursalāt), yang menerpa (\'āṣifāt), menyebar (nāsyirāt), memisah (fāriqāt), dan menyampaikan peringatan (mulqiyāt) — ditutup penegasan: apa yang dijanjikan pasti terjadi (7). Bagian ini berakhir sebelum refrain pertama (15).'},
+            {pair:'S', lab:'S2', ref:'77:8–15', depth:0, theme:'Kengerian Hari Keputusan; refrain pertama (15)', ar:'فَإِذَا ٱلنُّجُومُ طُمِسَتْ', note:'Bintang dihapus, langit dibelah, gunung dihancurkan, para rasul dikumpulkan pada waktunya (8–13) — berakhir tepat pada ayat refrain pertama: <i>waylun yawma\'idhin li-l-mukadhdhibīn</i> (15).'},
+            {pair:'S', lab:'S3', ref:'77:16–19', depth:0, theme:'Umat terdahulu dibinasakan; refrain (19)', ar:'أَلَمْ نُهْلِكِ ٱلْأَوَّلِينَ', note:'Pelajaran dari umat yang dibinasakan: generasi dahulu lalu generasi kemudian diperlakukan sama (16–18) — berakhir tepat pada ayat refrain (19).'},
+            {pair:'S', lab:'S4', ref:'77:20–24', depth:0, theme:'Penciptaan manusia dari air yang hina; refrain (24)', ar:'أَلَمْ نَخْلُقكُّم مِّن مَّآءٍ مَّهِينٍ', note:'Manusia diciptakan dari air yang hina, ditempatkan di tempat yang kokoh sampai waktu yang ditentukan (20–22) — berakhir tepat pada ayat refrain (24).'},
+            {pair:'S', lab:'S5', ref:'77:25–28', depth:0, theme:'Bumi wadah hidup-mati, gunung kokoh, air tawar; refrain (28)', ar:'أَلَمْ نَجْعَلِ ٱلْأَرْضَ كِفَاتًا', note:'Bumi sebagai wadah bagi yang hidup dan yang mati, gunung-gunung kokoh, dan air tawar untuk diminum (25–27) — berakhir tepat pada ayat refrain (28).'},
+            {pair:'S', lab:'S6', ref:'77:29–34', depth:0, theme:'Azab pendusta: naungan tiga cabang & bunga api; refrain (34)', ar:'ٱنطَلِقُوٓا۟ إِلَىٰ مَا كُنتُم بِهِۦ تُكَذِّبُونَ', note:'Para pendusta diperintah pergi menuju azab yang mereka dustakan: naungan asap tiga cabang yang tidak menaungi dan tidak melindungi dari api, dengan bunga api sebesar istana (29–33) — berakhir tepat pada ayat refrain (34).'},
+            {pair:'S', lab:'S7', ref:'77:35–40', depth:0, theme:'Pendusta tak bisa bicara atau beralasan; refrain (40)', ar:'هَٰذَا يَوْمُ لَا يَنطِقُونَ', note:'Hari ketika pendusta tidak berbicara dan tidak diizinkan beralasan (35–36); para rasul dan umat dikumpulkan — inilah Hari Keputusan (38–39) — berakhir tepat pada ayat refrain (40).'},
+            {pair:'S', lab:'S8', ref:'77:41–45', depth:0, theme:'Orang bertakwa: naungan, mata air, buah; refrain (45)', ar:'إِنَّ ٱلْمُتَّقِينَ فِى ظِلَٰلٍ وَعُيُونٍ', note:'Sisi sebaliknya: orang bertakwa berada dalam naungan dan mata air serta buah-buahan yang mereka inginkan (41–42) — berakhir tepat pada ayat refrain (45).'},
+            {pair:'S', lab:'S9', ref:'77:46–50', depth:0, theme:'Peringatan terakhir; refrain penutup (49)', ar:'كُلُوا۟ وَتَمَتَّعُوا۟ قَلِيلًا إِنَّكُم مُّجْرِمُونَ', note:'Peringatan kepada Quraisy: makan dan bersenanglah sebentar, sesungguhnya kamu orang-orang berdosa (46) — memuat refrain terakhir (49) sebelum pertanyaan penutup: “kepada ajaran manakah sesudah ini mereka akan beriman?” (50).'}
+          ]
+        },
+        {
+          id:'naba', tab:'QS 78 · An-Naba\' — Islahi', seq:true,
+          title:'An-Naba\' (QS 78) — struktur sekuensial Islahi: lima bagian berurutan',
+          status:'val', statusTxt:'TERVALIDASI',
+          source:'Amin Ahsan Islahi, <b>Tadabbur-i Qur\'an</b> (terj. Inggris Shehzad Saleem), “Analysis of the Discourse” — dibaca penuh dari sumbernya, 2 Desember 2026; atribusi <b>TERVALIDASI</b>. <b>Bukan</b> cincin: lima bagian berurutan tanpa pusat. Islahi menyatakan QS 78 membentuk pasangan dengan QS 77 Al-Mursalat. Model cincin Heavenly Order untuk surah ini tetap berstatus <b>DRAF</b> secara terpisah.',
+          segments:[
+            {pair:'S', lab:'S1', ref:'78:1–5', depth:0, theme:'Teguran atas pertanyaan ejekan tentang Berita Besar', ar:'عَمَّ يَتَسَآءَلُونَ', note:'Pertanyaan “tentang apakah mereka saling bertanya?” (1) — tentang Berita Besar (an-naba\' al-\'aẓīm) yang mereka perselisihkan (2–3) — dijawab penegasan: “sekali-kali tidak! kelak mereka akan mengetahui” (4–5).'},
+            {pair:'S', lab:'S2', ref:'78:6–17', depth:0, theme:'Tanda-tanda pemeliharaan: bumi, gunung, tidur, langit, hujan', ar:'أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَٰدًا', note:'Sebelas ayat tanda (6–16): bumi hamparan, gunung pasak, penciptaan berpasangan, tidur, malam-siang, tujuh langit kokoh, pelita terang, dan hujan yang tercurah. Ditutup penegasan Hari Keputusan sebagai waktu yang ditetapkan (17) — batas 17|18 memisahkan tanda dari kengerian.'},
+            {pair:'S', lab:'S3', ref:'78:18–30', depth:0, theme:'Kengerian Hari Keputusan; neraka mengintai pendurhaka', ar:'يَوْمَ يُنفَخُ فِى ٱلصُّورِ فَتَأْتُونَ أَفْوَاجًا', note:'Sangkakala ditiup dan manusia datang berbondong-bondong (18); neraka sebagai tempat pengintaian (mirṣād) bagi para pendurhaka (21–22), azab berabad-abad tanpa kesejukan (23–25) sebagai balasan setimpal atas pendustaan (26–28) — ditutup perintah “rasakanlah” (30).'},
+            {pair:'S', lab:'S4', ref:'78:31–36', depth:0, theme:'Balasan orang bertakwa: kebun, anggur, gelas penuh', ar:'إِنَّ لِلْمُتَّقِينَ مَفَازًا', note:'Kemenangan orang bertakwa (31) dirinci: kebun-kebun dan anggur (32), pasangan sebaya (33), gelas yang penuh (34), tanpa perkataan sia-sia dan dusta (35–36).'},
+            {pair:'S', lab:'S5', ref:'78:37–40', depth:0, theme:'Peringatan: syafaat tanpa izin mustahil; “andai aku debu”', ar:'رَّبِّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ٱلرَّحْمَٰنِ ۖ لَا يَمْلِكُونَ مِنْهُ خِطَابًا', note:'Penutup kembali ke awal: peringatan azab yang dekat (40) — ketika orang kafir berkata “andai aku menjadi debu” — menjawab pertanyaan tentang Berita Besar di pembuka (1–3).'}
+          ]
+        },
+        {
+          id:'abasa', tab:'QS 80 · \'Abasa — Islahi', seq:true,
+          title:'\'Abasa (QS 80) — struktur sekuensial Islahi: lima bagian berurutan',
+          status:'val', statusTxt:'TERVALIDASI',
+          source:'Amin Ahsan Islahi, <b>Tadabbur-i Qur\'an</b> (terj. Inggris Shehzad Saleem), “Analysis of the Discourse” — dibaca penuh dari sumbernya, 2 Desember 2026; atribusi <b>TERVALIDASI</b>. <b>Bukan</b> cincin: lima bagian berurutan tanpa pusat. Islahi menyatakan QS 80 membentuk pasangan dengan QS 79 An-Nazi\'at. Model cincin Heavenly Order untuk surah ini tetap berstatus <b>DRAF</b> secara terpisah.',
+          segments:[
+            {pair:'S', lab:'S1', ref:'80:1–10', depth:0, theme:'Teguran: bermuka masam kepada orang buta', ar:'عَبَسَ وَتَوَلَّىٰٓ', note:'Peristiwa \'Abasa (1–2) dibedakan dari dua sikap: orang buta yang datang bersegera mencari penyucian diri (3–4, 8–9) vs pemuka yang merasa dirinya serba cukup (5–7).'},
+            {pair:'S', lab:'S2', ref:'80:11–16', depth:0, theme:'Keagungan Qur\'an: lembaran mulia, juru tulis mulia', ar:'كَلَّآ إِنَّهَا تَذْكِرَةٌ', note:'“Sekali-kali jangan (demikian)” (11) membalik teguran menjadi penegasan keagungan wahyu: peringatan dalam lembaran-lembaran yang dimuliakan (13–14), di tangan para juru tulis yang mulia lagi berbakti (15–16).'},
+            {pair:'S', lab:'S3', ref:'80:17–23', depth:0, theme:'Fase kehidupan manusia: tetes → kubur → bangkit', ar:'قُتِلَ ٱلْإِنسَٰنُ مَآ أَكْفَرَهُۥ', note:'“Celakalah manusia, alangkah kufurnya dia!” (17) — penciptaan dari setetes mani (18–19), jalan dimudahkan (20), kemudian mati dan dikubur (21), lalu dibangkitkan (22); tetapi manusia belum menunaikan apa yang diperintahkan kepadanya (23).'},
+            {pair:'S', lab:'S4', ref:'80:24–32', depth:0, theme:'Sistem rezeki: hujan, bumi, biji, buah', ar:'فَلْيَنظُرِ ٱلْإِنسَٰنُ إِلَىٰ طَعَامِهِۦٓ', note:'Perintah “hendaklah manusia memperhatikan makanannya” (24) dijawab rantai rezeki: hujan dicurahkan (25), bumi dibelah (26), biji-bijian dan anggur dan sayur (27), zaitun dan kurma (28), kebun rindang (29), buah-buahan dan rerumputan (30) — untuk kesenangan manusia (31) dan hewan ternak mereka (32).'},
+            {pair:'S', lab:'S5', ref:'80:33–42', depth:0, theme:'Tiupan memekakkan; wajah berseri vs wajah berdebu', ar:'فَإِذَا جَآءَتِ ٱلصَّآخَّةُ', note:'Hari ketika manusia lari dari saudaranya, ibunya, ayahnya, istri dan anak-anaknya (33–37) ditutup dua macam wajah: wajah-wajah berseri dan tertawa gembira (38–39) vs wajah-wajah berdebu yang tertutup kegelapan (40–42).'}
+          ]
+        }
+      ];
+
+      var tabsEl = document.getElementById('modelTabs');
+      var headEl = document.getElementById('modelHead');
+      var mirrorEl = document.getElementById('mirrorBox');
+      var detailEl = document.getElementById('segDetail');
+      var currentModel = MODELS[0];
+
+      MODELS.forEach(function(m, i){
+        var b = document.createElement('button');
+        b.type = 'button'; b.role = 'tab'; b.textContent = m.tab;
+        b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        b.addEventListener('click', function(){
+          tabsEl.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+          b.setAttribute('aria-selected','true');
+          renderModel(m);
+        });
+        tabsEl.appendChild(b);
+      });
+
+      function badgeHTML(m){
+        return '<span class="badge ' + (m.status === 'val' ? 'badge-val' : 'badge-draf') + '">' + m.statusTxt + '</span>';
+      }
+      function renderModel(m){
+        currentModel = m;
+        headEl.innerHTML = '<h3>' + m.title + ' ' + badgeHTML(m) + '</h3><p class="src">Sumber: ' + m.source + '</p>';
+        mirrorEl.innerHTML = '';
+        m.segments.forEach(function(s, i){
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mrow indent-' + s.depth + (s.pivot ? ' pivot' : '') + (s.centre ? ' centre' : '');
+          btn.setAttribute('data-pair', s.pair === 'P' ? 'D' : s.pair);
+          btn.setAttribute('data-idx', i);
+          btn.innerHTML = '<span class="bar"><span class="lab">' + s.lab + '</span><span class="thm">' + s.theme + '</span><span class="ref">' + s.ref + '</span></span>';
+          btn.addEventListener('click', function(){ selectSeg(i); });
+          btn.addEventListener('mouseenter', function(){ hoverSeg(i); });
+          btn.addEventListener('mouseleave', function(){ hoverSeg(-1); });
+          mirrorEl.appendChild(btn);
+        });
+        var note = document.createElement('p');
+        note.className = 'axis-note';
+        note.textContent = m.seq ? 'Model sekuensial: bagian-bagian berjalan berurutan — tanpa pasangan cermin, tanpa poros · klik batang untuk rinciannya' : (m.segments.some(function(s){return s.pivot;}) ? 'Bingkai emas = poros · klik batang untuk rinciannya' : 'Klik batang untuk rinciannya');
+        mirrorEl.appendChild(note);
+        selectSeg(m.segments.findIndex(function(s){ return s.pivot; }) >= 0 ? m.segments.findIndex(function(s){ return s.pivot; }) : 0);
+      }
+      function hoverSeg(i){
+        var rows = mirrorEl.querySelectorAll('.mrow');
+        if (i < 0){ rows.forEach(function(r){ r.classList.remove('dim'); }); return; }
+        var s = currentModel.segments[i];
+        rows.forEach(function(r, j){
+          var o = currentModel.segments[j];
+          var linked = (j === i) || (typeof s.mirror === 'number' && s.mirror === j);
+          var hasPair = (typeof s.mirror === 'number') || s.pivot || s.centre;
+          r.classList.toggle('dim', hasPair && !linked && s.pair !== 'P');
+        });
+      }
+      function selectSeg(i){
+        var s = currentModel.segments[i];
+        mirrorEl.querySelectorAll('.mrow').forEach(function(r, j){ r.classList.toggle('sel', j === i); });
+        var pairTxt = '';
+        if (typeof s.mirror === 'number'){
+          var o = currentModel.segments[s.mirror];
+          pairTxt = '<div class="mirror-note"><b>Pasangan cerminnya:</b> ' + o.lab + ' (' + o.ref + ') — ' + o.theme + '</div>';
+        } else if (s.pivot){
+          pairTxt = '<div class="mirror-note"><b>Ini poros model</b> — titik balik yang menjadi pusat bacaan seluruh surah dalam skema ini.</div>';
+        } else if (s.centre){
+          pairTxt = '<div class="mirror-note"><b>Segmen pusat</b> — berada di jantung cincin kecil / pasangan pusat model ini.</div>';
+        } else if (currentModel.seq){
+          pairTxt = '<div class="mirror-note"><b>Model sekuensial Islahi</b> — bagian ini berdiri dalam urutan bacaan surah; ia tidak berpasangan cermin dengan bagian lain dan model ini tidak memiliki poros.</div>';
+        }
+        detailEl.innerHTML =
+          '<div class="pairline"><span class="pairdot" style="background:' + (PAIR_COLORS[s.pair] || '#888') + '"></span>' +
+          '<span class="mono" style="font-size:13px; font-weight:600;">' + s.lab + ' · ' + s.ref + '</span>' + badgeHTML(currentModel) + '</div>' +
+          '<h3>' + s.theme + '</h3>' +
+          (s.ar ? '<p class="verse-ar ar" lang="ar" dir="rtl">' + s.ar + '</p>' : '') +
+          '<p>' + s.note + '</p>' + pairTxt;
+      }
+      renderModel(MODELS[0]);
+
+      /* ================= HONEYCOMB ================= */
+      var GROUPS = [
+        {n:'Kelompok I', range:'QS 1–5', color:'#0e7a66'},
+        {n:'Kelompok II', range:'QS 6–9', color:'#b4562f'},
+        {n:'Kelompok III', range:'QS 10–24', color:'#96700f'},
+        {n:'Kelompok IV', range:'QS 25–33', color:'#3f6390'},
+        {n:'Kelompok V', range:'QS 34–49', color:'#6d4a7a'},
+        {n:'Kelompok VI', range:'QS 50–66', color:'#2a7a9c'},
+        {n:'Kelompok VII', range:'QS 67–114', color:'#7a4a2a'}
+      ];
+      function groupOf(n){
+        if (n <= 5) return 0; if (n <= 9) return 1; if (n <= 24) return 2;
+        if (n <= 33) return 3; if (n <= 49) return 4; if (n <= 66) return 5; return 6;
+      }
+      var SURAHS = [
+        [1,'Al-Fatihah','الفاتحة',7],[2,'Al-Baqarah','البقرة',286],[3,"Ali 'Imran",'آل عمران',200],[4,"An-Nisa'",'النساء',176],[5,"Al-Ma'idah",'المائدة',120],[6,"Al-An'am",'الأنعام',165],
+        [7,"Al-A'raf",'الأعراف',206],[8,'Al-Anfal','الأنفال',75],[9,'At-Taubah','التوبة',129],[10,'Yunus','يونس',109],[11,'Hud','هود',123],[12,'Yusuf','يوسف',111],
+        [13,"Ar-Ra'd",'الرعد',43],[14,'Ibrahim','إبراهيم',52],[15,'Al-Hijr','الحجر',99],[16,'An-Nahl','النحل',128],[17,"Al-Isra'",'الإسراء',111],[18,'Al-Kahf','الكهف',110],
+        [19,'Maryam','مريم',98],[20,'Ta-Ha','طه',135],[21,"Al-Anbiya'",'الأنبياء',112],[22,'Al-Hajj','الحج',78],[23,"Al-Mu'minun",'المؤمنون',118],[24,'An-Nur','النور',64],
+        [25,'Al-Furqan','الفرقان',77],[26,"Asy-Syu'ara'",'الشعراء',227],[27,'An-Naml','النمل',93],[28,'Al-Qasas','القصص',88],[29,"Al-'Ankabut",'العنكبوت',69],[30,'Ar-Rum','الروم',60],
+        [31,'Luqman','لقمان',34],[32,'As-Sajdah','السجدة',30],[33,'Al-Ahzab','الأحزاب',73],[34,"Saba'",'سبأ',54],[35,'Fatir','فاطر',45],[36,'Ya-Sin','يس',83],
+        [37,'As-Saffat','الصافات',182],[38,'Sad','ص',88],[39,'Az-Zumar','الزمر',75],[40,'Ghafir','غافر',85],[41,'Fussilat','فصلت',54],[42,'Asy-Syura','الشورى',53],
+        [43,'Az-Zukhruf','الزخرف',89],[44,'Ad-Dukhan','الدخان',59],[45,'Al-Jasiyah','الجاثية',37],[46,'Al-Ahqaf','الأحقاف',35],[47,'Muhammad','محمد',38],[48,'Al-Fath','الفتح',29],
+        [49,'Al-Hujurat','الحجرات',18],[50,'Qaf','ق',45],[51,'Az-Zariyat','الذاريات',60],[52,'At-Tur','الطور',49],[53,'An-Najm','النجم',62],[54,'Al-Qamar','القمر',55],
+        [55,'Ar-Rahman','الرحمن',78],[56,"Al-Waqi'ah",'الواقعة',96],[57,'Al-Hadid','الحديد',29],[58,'Al-Mujadalah','المجادلة',22],[59,'Al-Hasyr','الحشر',24],[60,'Al-Mumtahanah','الممتحنة',13],
+        [61,'As-Saff','الصف',14],[62,"Al-Jumu'ah",'الجمعة',11],[63,'Al-Munafiqun','المنافقون',11],[64,'At-Tagabun','التغابن',18],[65,'At-Talaq','الطلاق',12],[66,'At-Tahrim','التحريم',12],
+        [67,'Al-Mulk','الملك',30],[68,'Al-Qalam','القلم',52],[69,'Al-Haqqah','الحاقة',52],[70,"Al-Ma'arij",'المعارج',44],[71,'Nuh','نوح',28],[72,'Al-Jinn','الجن',28],
+        [73,'Al-Muzzammil','المزمل',20],[74,'Al-Muddassir','المدثر',56],[75,'Al-Qiyamah','القيامة',40],[76,'Al-Insan','الإنسان',31],[77,'Al-Mursalat','المرسلات',50],[78,"An-Naba'",'النبأ',40],
+        [79,"An-Nazi'at",'النازعات',46],[80,"'Abasa",'عبس',42],[81,'At-Takwir','التكوير',29],[82,'Al-Infitar','الانفطار',19],[83,'Al-Mutaffifin','المطففين',36],[84,'Al-Insyiqaq','الانشقاق',25],
+        [85,'Al-Buruj','البروج',22],[86,'At-Tariq','الطارق',17],[87,"Al-A'la",'الأعلى',19],[88,'Al-Gasyiyah','الغاشية',26],[89,'Al-Fajr','الفجر',30],[90,'Al-Balad','البلد',20],
+        [91,'Asy-Syams','الشمس',15],[92,'Al-Lail','الليل',21],[93,'Ad-Duha','الضحى',11],[94,'Asy-Syarh','الشرح',8],[95,'At-Tin','التين',8],[96,"Al-'Alaq",'العلق',19],
+        [97,'Al-Qadr','القدر',5],[98,'Al-Bayyinah','البينة',8],[99,'Az-Zalzalah','الزلزلة',8],[100,"Al-'Adiyat",'العاديات',11],[101,"Al-Qari'ah",'القارعة',11],[102,'At-Takasur','التكاثر',8],
+        [103,"Al-'Asr",'العصر',3],[104,'Al-Humazah','الهمزة',9],[105,'Al-Fil','الفيل',5],[106,'Quraisy','قريش',4],[107,"Al-Ma'un",'الماعون',7],[108,'Al-Kausar','الكوثر',3],
+        [109,'Al-Kafirun','الكافرون',6],[110,'An-Nasr','النصر',3],[111,'Al-Lahab','المسد',5],[112,'Al-Ikhlas','الإخلاص',4],[113,'Al-Falaq','الفلق',5],[114,'An-Nas','الناس',6]
+      ];
+      var HAS_MODEL = {1:1,2:1,3:1,4:1,8:1,9:1,12:1,13:1,15:1,18:1,19:1,23:1,24:1,33:1,38:1,50:1,51:1,52:1,53:1,54:1,55:1,56:1,68:1,69:1,73:1,74:1,75:1,78:1,79:1,80:1,81:1,82:1,83:1,84:1,86:1,87:1,88:1,89:1,90:1,92:1,96:1,97:1,98:1,101:1};
+      var EXPLORER_FOR = {1:'QS 1 · Al-Fatihah', 2:'QS 2 · Al-Baqarah / Ayat Kursi', 12:'QS 12 · Yusuf', 18:'QS 18 · Al-Kahf', 57:'QS 57 · Al-Hadid — Islahi (sekuensial)', 77:'QS 77 · Al-Mursalat — Islahi (sekuensial)', 78:'QS 78 · An-Naba\' — Islahi (sekuensial)', 80:'QS 80 · \'Abasa — Islahi (sekuensial)'};
+
+      var legendEl = document.getElementById('groupLegend');
+      GROUPS.forEach(function(g){
+        var d = document.createElement('div'); d.className = 'gl';
+        d.innerHTML = '<span class="sw" style="background:' + g.color + '"></span><span><b>' + g.n + '</b></span><span class="rng">' + g.range + '</span>';
+        legendEl.appendChild(d);
+      });
+
+      function hexPoints(cx, cy, r){
+        var pts = [];
+        for (var k = 0; k < 6; k++){
+          var a = Math.PI / 180 * (60 * k - 30);
+          pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
+        }
+        return pts.join(' ');
+      }
+      (function buildHoney(){
+        var NS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(NS,'svg');
+        svg.setAttribute('viewBox','0 0 760 552');
+        svg.setAttribute('role','img');
+        svg.setAttribute('aria-label','Sarang lebah: 19 sel heksagon, masing-masing 6 surah');
+        var R = 60, r = 18, dist = 29;
+        var rowsCount = [4,5,5,5];
+        var cellIdx = 0;
+        rowsCount.forEach(function(count, row){
+          for (var c = 0; c < count; c++){
+            var cx = (760 - (count - 1) * 140) / 2 + c * 140;
+            var cy = 76 + row * 136;
+            // big hex outline
+            var big = document.createElementNS(NS,'polygon');
+            big.setAttribute('points', hexPoints(cx, cy, R));
+            big.setAttribute('fill','none');
+            big.setAttribute('stroke','var(--line)'); big.setAttribute('stroke-width','1.6');
+            svg.appendChild(big);
+            var cellLabel = document.createElementNS(NS,'text');
+            cellLabel.setAttribute('x', cx); cellLabel.setAttribute('y', cy - R - 8);
+            cellLabel.setAttribute('text-anchor','middle');
+            cellLabel.setAttribute('font-size','10.5'); cellLabel.setAttribute('fill','var(--ink-soft)');
+            cellLabel.setAttribute('font-family','IBM Plex Mono, monospace');
+            cellLabel.textContent = 'SEL ' + (cellIdx + 1);
+            svg.appendChild(cellLabel);
+            for (var k = 0; k < 6; k++){
+              var s = SURAHS[cellIdx * 6 + k];
+              var a = Math.PI / 180 * (60 * k - 90);
+              var sx = cx + dist * Math.cos(a), sy = cy + dist * Math.sin(a);
+              var gEl = document.createElementNS(NS,'g');
+              gEl.setAttribute('class','hexcell' + (HAS_MODEL[s[0]] ? ' hasmodel' : ''));
+              gEl.setAttribute('data-num', s[0]);
+              gEl.setAttribute('tabindex','0');
+              gEl.setAttribute('role','button');
+              gEl.setAttribute('aria-label','Surah ' + s[0] + ' ' + s[1]);
+              var poly = document.createElementNS(NS,'polygon');
+              poly.setAttribute('points', hexPoints(sx, sy, r));
+              poly.style.fill = GROUPS[groupOf(s[0])].color;
+              var tx = document.createElementNS(NS,'text');
+              tx.setAttribute('x', sx); tx.setAttribute('y', sy + 3);
+              tx.setAttribute('text-anchor','middle');
+              tx.textContent = s[0];
+              gEl.appendChild(poly); gEl.appendChild(tx);
+              (function(num){
+                gEl.addEventListener('click', function(){ selectSurah(num, true); });
+                gEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectSurah(num, true); } });
+              })(s[0]);
+              svg.appendChild(gEl);
+            }
+            cellIdx++;
+          }
+        });
+        document.getElementById('honeySvg').appendChild(svg);
+      })();
+
+      var selectEl = document.getElementById('surahSelect');
+      SURAHS.forEach(function(s){
+        var o = document.createElement('option');
+        o.value = s[0]; o.textContent = s[0] + '. ' + s[1] + ' (' + s[3] + ' ayat)';
+        selectEl.appendChild(o);
+      });
+      selectEl.addEventListener('change', function(){ selectSurah(parseInt(selectEl.value, 10), false); });
+
+      var MARASID_EMPTY = {86:1, 87:1, 89:1, 91:1, 92:1, 93:1, 94:1};
+      var MARASID_ABSENT = {1:1, 95:1, 98:1, 99:1, 100:1, 101:1, 103:1, 105:1, 106:1, 107:1, 108:1, 109:1, 110:1, 111:1, 113:1};
+
+      var surahDetail = document.getElementById('surahDetail');
+      function selectSurah(n, fromHex){
+        var s = SURAHS[n - 1];
+        var g = GROUPS[groupOf(n)];
+        selectEl.value = n;
+        var cell = Math.ceil(n / 6);
+        var modelLine = '';
+        if (EXPLORER_FOR[n]){
+          modelLine = '<div class="mirror-note" style="margin-top:14px; padding:12px 14px; background:var(--card-2); border-radius:10px; font-size:14.5px;">Model surah ini ditampilkan utuh di <a href="#penjelajah"><b>Penjelajah model (Bagian 2)</b></a>.</div>';
+        } else if (HAS_MODEL[n]){
+          modelLine = '<p style="margin-top:12px; font-size:14.5px;">Surah ini memiliki <b>model cincin di prototipe riset</b> (berbingkai emas di sarang lebah).</p>';
+        }
+        if (n === 19){
+          modelLine += '<p style="margin-top:8px; font-size:14.5px;">Enam skema berbeda untuk surah ini dibandingkan di <a href="#maryam"><b>Bagian 2 — QS Maryam</b></a>.</p>';
+        }
+        var marasidTxt = MARASID_ABSENT[n] ? 'Tidak dibahas al-Suyuti' : (MARASID_EMPTY[n] ? 'Hanya judul, tanpa isi' : 'Dibahas — bingkai awal–akhir');
+        surahDetail.innerHTML =
+          '<div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;"><h3>' + n + '. ' + s[1] + '</h3><span class="ar ar-name" lang="ar">' + s[2] + '</span></div>' +
+          '<dl>' +
+          '<dt>Jumlah ayat</dt><dd>' + s[3] + ' ayat</dd>' +
+          '<dt>Sel heksagon</dt><dd>Sel ' + cell + ' dari 19</dd>' +
+          '<dt>Kelompok Islahi</dt><dd><span class="sw" style="display:inline-block; width:12px; height:12px; border-radius:3px; background:' + g.color + '; margin-right:7px;"></span>' + g.n + ' (' + g.range + ')</dd>' +
+          '<dt>Posisi mushaf</dt><dd>Surah ke-' + n + ' dari 114</dd>' +
+          '<dt>Bingkai Marasid</dt><dd>' + marasidTxt + '</dd>' +
+          '</dl>' + modelLine;
+        if (fromHex && window.innerWidth < 900){
+          /* keep position; detail is below on mobile */
+        }
+      }
+      selectSurah(1, false);
+
+      /* ================= MARASID MAP + HONEYCOMB FILTERS ================= */
+      (function(){
+        var grid = document.getElementById('marasidGrid');
+        if (grid){
+          for (var n = 1; n <= 114; n++){
+            var st = MARASID_ABSENT[n] ? 'absent' : (MARASID_EMPTY[n] ? 'empty' : 'sub');
+            var c = document.createElement('span');
+            c.className = 'mc mc-' + st;
+            c.textContent = n;
+            c.title = 'Surah ' + n + ' ' + SURAHS[n - 1][1] + ' — ' + (st === 'sub' ? 'dibahas al-Suyuti' : st === 'empty' ? 'hanya judul, tanpa isi' : 'tidak dibahas al-Suyuti');
+            grid.appendChild(c);
+          }
+        }
+        var cells = document.querySelectorAll('.hexcell');
+        var gbtns = document.querySelectorAll('[data-gfilter]');
+        var mbtn = document.getElementById('modelOnlyBtn');
+        var countEl = document.getElementById('filterCount');
+        var gsel = 'all', monly = false;
+        function applyFilters(){
+          var shown = 0;
+          cells.forEach(function(el){
+            var num = parseInt(el.getAttribute('data-num'), 10);
+            var ok = (gsel === 'all' || groupOf(num) === parseInt(gsel, 10)) && (!monly || !!HAS_MODEL[num]);
+            el.classList.toggle('fdim', !ok);
+            if (ok) shown++;
+          });
+          if (countEl){
+            countEl.textContent = 'Menampilkan ' + shown + ' dari 114 surah' +
+              (monly ? ' · ' + Object.keys(HAS_MODEL).length + ' surah memiliki model cincin di prototipe riset' : '') + '.';
+          }
+        }
+        gbtns.forEach(function(b){
+          b.addEventListener('click', function(){
+            gsel = b.getAttribute('data-gfilter');
+            gbtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            applyFilters();
+          });
+        });
+        if (mbtn){
+          mbtn.addEventListener('click', function(){
+            monly = !monly;
+            mbtn.setAttribute('aria-pressed', monly ? 'true' : 'false');
+            applyFilters();
+          });
+        }
+        applyFilters();
+      })();
+    </script>
+  </body>
+</html>
