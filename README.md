@@ -48,3 +48,14 @@ Lab ini adalah pintu baca publik dari prototipe geometri **Lab Korpus
 Al-Qur'an** — lihat repositori
 [nazm-corpus](https://github.com/Sayyidaladam/nazm-corpus) untuk standar,
 dossier, dan keputusan validasi lengkapnya.
+
+## Lisensi
+
+Repo ini berlisensi ganda menurut komponennya:
+
+- **Kode** (index.html dan skrip) — [MIT License](LICENSE).
+- **Konten & data** (teks riset, terjemahan, dan dataset model yang dapat
+  diunduh) — [CC BY 4.0](LICENSE): boleh dipakai dan dibagikan dengan
+  atribusi kepada Ahmad Sayyid Al Adam dan tautan ke lab ini.
+
+Teks lengkap kedua lisensi ada di berkas [LICENSE](LICENSE).
