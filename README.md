@@ -1,5 +1,7 @@
 # geometryqu — Lab Geometri Al-Qur'an
 
+[![Validate Lab](https://github.com/Sayyidaladam/geometryqu/actions/workflows/validate.yml/badge.svg)](https://github.com/Sayyidaladam/geometryqu/actions/workflows/validate.yml)
+
 Lab publik untuk membaca susunan Al-Qur'an sebagai pola: **komposisi cincin**
 (kiasmus) di dalam surah, **sarang lebah 114 surah**, dan **tujuh lapis
 munasabah** antar-surah.
