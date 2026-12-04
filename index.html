@@ -4,7 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23c49a2e' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%230e5a4c'/%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="geometryqu" />
+    <meta property="og:title" content="geometryqu — Lab Geometri Al-Qur'an" />
+    <meta property="og:description" content="Lab interaktif komposisi cincin, sarang lebah 114 surah, dan lapis munasabah — setiap model dengan status validasi terbuka." />
+    <meta property="og:url" content="https://sayyidaladam.github.io/geometryqu/" />
+    <meta property="og:image" content="https://sayyidaladam.github.io/geometryqu/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="geometryqu — Lab Geometri Al-Qur'an" />
+    <meta name="twitter:description" content="Komposisi cincin, sarang lebah 114 surah, dan lapis munasabah — dengan status validasi terbuka untuk setiap model." />
+    <meta name="twitter:image" content="https://sayyidaladam.github.io/geometryqu/og-image.svg" />
     <title>geometryqu — Lab Geometri Al-Qur'an</title>
     <meta name="description" content="geometryqu: lab geometri Al-Qur'an — komposisi cincin, sarang lebah 114 surah, dan lapis munasabah, dengan status validasi terbuka untuk setiap model." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -302,6 +312,46 @@
       .chain .arr{color:var(--gold);font-weight:700}
       #toTop{position:fixed;right:16px;bottom:16px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--teal);color:#fff;font-size:19px;cursor:pointer;box-shadow:var(--shadow)}
       details.dev-notes summary::-webkit-details-marker{display:none}
+
+      /* ===== v3: busur, bukti pasangan, banding, metodologi ===== */
+      .arc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+      @media(max-width:860px){.arc-wrap{grid-template-columns:1fr}}
+      .arc-card,.ev-card{padding:18px 20px}
+      .arc-card h3,.ev-card h3{font-size:17px;margin-bottom:6px}
+      .arc-card .hint,.ev-card .hint{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+      .arc-node{cursor:pointer}
+      .arc-node circle{stroke-width:2}
+      .arc-node text{font-family:"IBM Plex Mono",monospace;font-weight:700;pointer-events:none}
+      .seqflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      .seqflow .sf{background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;cursor:pointer;text-align:left;color:var(--ink)}
+      .seqflow .sf.sel{outline:2px solid var(--gold-bright)}
+      .seqflow .arr{color:var(--gold);font-weight:700}
+      .ev-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+      @media(max-width:700px){.ev-pair{grid-template-columns:1fr}}
+      .ev-side{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card-2)}
+      .ev-side .lab{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:700}
+      .ev-side h4{margin:4px 0 6px;font-size:15px}
+      .ev-side p{font-size:13.5px;margin:6px 0 0}
+      .ev-side .ar{font-size:19px;line-height:1.9}
+      .ev-link{align-self:center;font-size:20px;color:var(--gold);font-weight:700;text-align:center}
+      .cmp-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+      .cmp-tools select{flex:1;min-width:220px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+      .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media(max-width:760px){.cmp-grid{grid-template-columns:1fr}}
+      .cmp-col h4{font-size:15px;margin:0 0 8px}
+      .cmp-row{display:flex;gap:8px;align-items:baseline;padding:6px 9px;border-radius:8px;background:var(--card-2);border:1px solid var(--line);margin-bottom:5px;font-size:12.8px}
+      .cmp-row .r{font-family:"IBM Plex Mono",monospace;font-weight:700;white-space:nowrap}
+      .cmp-row.piv{background:#f7ecd2;border-color:var(--gold)}
+      html[data-theme="dark"] .cmp-row.piv{background:#3a2f14}
+      @media (prefers-color-scheme: dark){.cmp-row.piv{background:#3a2f14}}
+      .meth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+      @media(max-width:760px){.meth-grid{grid-template-columns:1fr}}
+      .meth{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card-2);font-size:13.5px}
+      .meth b{display:block;margin-bottom:4px}
+      .citebox{background:var(--card-2);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:13.5px;margin:10px 0}
+      .dlbtn{display:inline-block;margin:4px 8px 4px 0;padding:9px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:13.5px;border:none;cursor:pointer}
+      .term-tip{border-bottom:2px dotted var(--gold);cursor:help;position:relative}
+      .term-tip:hover::after,.term-tip:focus::after{content:attr(data-def);position:absolute;left:0;bottom:130%;z-index:80;width:250px;background:var(--ink);color:var(--bg);padding:9px 11px;border-radius:10px;font-size:12.8px;line-height:1.45;box-shadow:var(--shadow)}
     </style>
   </head>
   <body>
@@ -432,8 +482,33 @@
           <div class="card mirror" id="mirrorBox" role="tabpanel" aria-label="Diagram batang cermin"></div>
           <div class="card detail" id="segDetail" aria-live="polite"></div>
         </div>
+        <div class="arc-wrap">
+          <div class="card arc-card" id="arcBox">
+            <h3>Diagram busur — cincinnya digambar sebagai cincin</h3>
+            <p class="hint">Segmen ditempatkan mengelilingi lingkaran sesuai urutannya; garis melengkung menghubungkan tiap segmen dengan pasangan cerminnya, dan poros duduk di tengah. Klik satu titik untuk membuka rinciannya.</p>
+            <div id="arcSvg"></div>
+          </div>
+          <div class="card ev-card" id="evBox">
+            <h3>Bukti pasangan — lihat sendiri ayatnya</h3>
+            <p class="hint">Klaim cincin harus bisa diuji pada teksnya. Di sini segmen yang Anda pilih ditampilkan berdampingan dengan pasangan cerminnya — potongan ayat pembukanya, tema, dan catatannya.</p>
+            <div id="evBody"><p style="font-size:13.5px;color:var(--ink-soft);">Klik satu batang atau satu titik pada diagram busur.</p></div>
+          </div>
+        </div>
         <details class="card ring-note dev-notes" style="margin-top:16px;"><summary style="cursor:pointer;font-weight:700;">Catatan data &amp; versi — untuk peneliti (klik untuk membuka)</summary><div style="margin-top:10px;" data-i18n="sync7"><b>Catatan sinkronisasi Gelombang 7:</b> 34 tab Islahi terbaru di atas — QS 43–49, 58–67, 69, 73–76, 79, 81–86, 89, 90, 92, 96, dan 98 — adalah struktur <b>sekuensial</b> (berurutan), <b>bukan</b> cincin dan tanpa pusat, berstatus <b>TERVALIDASI (atribusi)</b> dari <i>Tadabbur-i Qur'an</i> Islahi, terjemahan Inggris Saleem, “Analysis of the Discourse”. Di prototipe riset, ke-34 model ini sudah berada di lapisan data, tetapi tombol pemilihnya di sana masih menunggu persetujuan pengguna. Soal terjemahan Indonesia per ayat: untuk 14 surah (44, 61, 73, 75, 76, 79, 82, 84, 86, 89, 90, 92, 96, 98) terjemahannya diiris ulang dari terjemahan DRAF prototipe yang sudah ada dan tetap <b>DRAF</b> (Kemenag 2019/Saheeh, belum terverifikasi ke cetakan resmi); untuk 20 surah lainnya (43, 45, 46, 47, 48, 49, 58, 59, 60, 62, 63, 64, 65, 66, 67, 69, 74, 81, 83, 85) terjemahannya masih menunggu pengisian — keterangan per model tercantum pada baris sumber tiap tab.</div>
         </div><div style="margin-top:10px;" data-i18n="sync8"><b>Catatan sinkronisasi Gelombang 8:</b> 8 tab baru di atas — tujuh struktur <b>sekuensial</b> Islahi (QS 5 Al-Ma'idah, QS 15 Al-Hijr, QS 18 Al-Kahf, QS 23 Al-Mu'minun, QS 28 Al-Qasas, QS 32 As-Sajdah, QS 34 Saba') dan satu varian <b>cincin</b> QS 91 Ash-Shams dari Alsulaimi (2020) berstatus <b>DRAF</b> (skema; atribusi TERVALIDASI) — adalah tambahan di atas model-model Gelombang 7. Ketujuh model Islahi berstatus <b>TERVALIDASI (atribusi)</b> dari <i>Tadabbur-i Qur'an</i>, terjemahan Inggris Saleem, dan ditegaskan <b>berurutan, bukan cincin</b>, tanpa pusat; model-model cincin yang sudah ada untuk surah-surah itu tidak berubah. Soal terjemahan Indonesia per ayat: untuk 4 model (QS 15, QS 32, QS 34, dan varian cincin QS 91) terjemahannya diiris ulang dari terjemahan DRAF prototipe yang sudah ada dan tetap <b>DRAF</b> (Kemenag 2019/Saheeh, belum terverifikasi ke cetakan resmi); untuk 4 model lainnya terjemahannya masih menunggu pengisian (pada QS 23 Al-Mu'minun, bagian 1 sudah terisi dari irisan model yang sudah ada dan tetap DRAF, sedangkan bagian 2–7 masih menunggu) — keterangan per model tercantum pada baris sumber tiap tab.</div></details>
+
+        <div class="subhead" id="banding">
+          <h3>Bandingkan dua skema — termasuk untuk surah yang sama</h3>
+          <p>Perbedaan antar-sarjana adalah data, bukan gangguan. Pilih dua model untuk melihat susunan segmennya berdampingan — coba QS 18 Al-Kahf versi cincin melawan versi sekuensial Islahi untuk surah yang sama.</p>
+        </div>
+        <div class="card" style="padding:18px 20px;">
+          <div class="cmp-tools">
+            <select id="cmpA" aria-label="Model pertama"></select>
+            <select id="cmpB" aria-label="Model kedua"></select>
+          </div>
+          <div class="cmp-grid"><div class="cmp-col" id="cmpColA"></div><div class="cmp-col" id="cmpColB"></div></div>
+          <p class="axis-note" style="margin-top:10px;">Baris berbingkai emas adalah poros/pusat model. Model sekuensial tidak memiliki poros — seluruh barisnya berurutan.</p>
+        </div>
 
         <div class="subhead" id="maryam">
           <h3 data-i18n="marH">Satu surah, banyak bacaan: QS Maryam (19)</h3>
@@ -588,6 +663,22 @@
           <div class="card val-card"><span class="badge badge-val" data-i18n="stVal">TERVALIDASI</span><h3 data-i18n="v1h">Sudah dibaca dari sumbernya</h3><p data-i18n="v1p">Atribusi dan/atau skemanya telah diperiksa langsung pada sumber primer — buku atau artikel aslinya — bukan dari kutipan sekunder. Contoh: skema Al-Fatihah Farrin 2014 dan cincin Yusuf Qureshi 2017.</p></div>
           <div class="card val-card"><span class="badge badge-draf" data-i18n="stDraf">DRAF</span><h3 data-i18n="v2h">Usulan yang belum tuntas diperiksa</h3><p data-i18n="v2p">Skemanya tercatat dari literatur, tetapi sumber primernya belum dibaca langsung, halamannya belum terkonfirmasi, atau pemeriksaannya belum selesai. Model draf tetap ditampilkan — dengan labelnya — agar pembaca tahu persis statusnya.</p></div>
           <div class="card val-card"><span class="badge badge-disp" data-i18n="stDisp">DIPERSELISIHKAN</span><h3 data-i18n="v3h">Sarjana tidak sepakat</h3><p data-i18n="v3p">Untuk sejumlah surah, para sarjana mengajukan pusat atau pembagian yang berbeda — misalnya pusat Al-Kahf dan Al-Mulk — atau menolak skema cincinnya sama sekali. Lab mencatat semua pihak, bukan memilih pemenang secara diam-diam.</p></div>
+        </div>
+        <div class="card" style="padding:20px 22px;margin-bottom:16px;">
+          <h3 style="font-size:18px;margin-bottom:6px;">Metodologi: bagaimana status sebuah model naik?</h3>
+          <p style="font-size:14px;margin:0;">Status bukan label dekoratif. Sebuah model hanya naik tingkat bila tiga langkah ini terpenuhi — dan tetap <b>DRAF</b> bila salah satunya belum:</p>
+          <div class="meth-grid">
+            <div class="meth"><b>1 · Sumber primer dibaca langsung</b>Buku/artikel asli sarjananya dibaca pada edisi yang dicantumkan — bukan dari ringkasan, kutipan sekunder, atau daftar orang lain.</div>
+            <div class="meth"><b>2 · Skema dicocokkan segmen demi segmen</b>Batas ayat tiap segmen, pasangan cermin, dan letak poros diperiksa terhadap teks mushaf standar dan terhadap skema di sumbernya.</div>
+            <div class="meth"><b>3 · Atribusi dicatat apa adanya</b>Nama sarjana, karya, dan tahun dicantumkan persis; bila lab hanya mengenal skema lewat perantara, status atribusinya dinyatakan terpisah dan lebih rendah.</div>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-soft);margin:0;">Peringatan Sinai (2017) berlaku sebagai uji negatif permanen: pasangan yang tidak ditopang kesamaan kata, tema, atau adegan yang dapat ditunjukkan pada teks tidak dinaikkan statusnya. Menemukan kesalahan? Sampaikan lewat repositori GitHub lab — koreksi tercatat sebagai commit publik.</p>
+          <h3 style="font-size:16.5px;margin:16px 0 4px;">Cara mengutip lab ini</h3>
+          <div class="citebox" id="citeTxt">Al Adam, Ahmad Sayyid. geometryqu — Lab Geometri Al-Qur'an: komposisi cincin, sarang lebah 114 surah, dan lapis munasabah. https://sayyidaladam.github.io/geometryqu/ (status model per Desember 2026).</div>
+          <button type="button" class="dlbtn" id="citeBtn">Salin sitasi</button>
+          <button type="button" class="dlbtn" id="dlJson">Unduh dataset model (JSON)</button>
+          <button type="button" class="dlbtn" id="dlCsv">Unduh daftar model (CSV)</button>
+          <p style="font-size:12.8px;color:var(--ink-soft);margin:8px 0 0;">Dataset berisi 51 model yang tampil di halaman ini (segmen, rentang ayat, status, dan sumbernya) untuk diverifikasi dan dipakai ulang dalam riset — dengan mencantumkan sitasi di atas.</p>
         </div>
         <div class="card caution" data-i18n="caution"><b>Catatan kejujuran ilmiah:</b> Nicolai Sinai (2017) memperingatkan bahwa banyak skema cincin dinilai arbitrer — pola bisa “ditemukan” di teks mana pun bila pembaca cukup bebas memotong dan memasangkan. Lab ini menerima peringatan itu sebagai disiplin kerja: pasangan harus ditopang kesamaan kata, tema, atau adegan yang dapat ditunjukkan pada teksnya, dan status setiap model tidak pernah dinaikkan tanpa pembacaan sumber primer.</div>
       </section>
@@ -1859,6 +1950,170 @@
         document.querySelectorAll('[data-spy]').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-spy')===cur); });
       }, {passive:true});
       if(toTop) toTop.addEventListener('click', function(){ scrollTo({top:0, behavior:'smooth'}); });
+    })();
+    </script>
+
+    <script>
+    /* ===== v3 add-on: busur, bukti pasangan, banding, sitasi, tooltip ===== */
+    (function(){
+      if (typeof MODELS === 'undefined') return;
+      var COLORS = (typeof PAIR_COLORS !== 'undefined') ? PAIR_COLORS : {A:'#0e7a66',B:'#b4562f',C:'#96700f',D:'#3f6390',E:'#6d4a7a',P:'#c49a2e',S:'#0e5a4c'};
+      function cur(){ return (typeof currentModel !== 'undefined' && currentModel) ? currentModel : MODELS[0]; }
+      function selIdx(){
+        var rows = document.querySelectorAll('#mirrorBox .mrow');
+        for (var i=0;i<rows.length;i++) if (rows[i].classList.contains('sel')) return i;
+        return 0;
+      }
+      function pick(i){
+        if (typeof selectSeg === 'function') selectSeg(i);
+        else { var r=document.querySelectorAll('#mirrorBox .mrow')[i]; if(r) r.click(); }
+        renderArc(); renderEv();
+      }
+      /* ---- arc / flow diagram ---- */
+      function renderArc(){
+        var box=document.getElementById('arcSvg'); if(!box) return;
+        var m=cur(), segs=m.segments;
+        if (m.seq){
+          var html='<div class="seqflow" role="group" aria-label="Alur sekuensial">';
+          segs.forEach(function(s,i){
+            html+='<button type="button" class="sf'+(i===selIdx()?' sel':'')+'" data-pick="'+i+'"><b>'+s.lab+'</b> · '+s.ref+'<br>'+s.theme+'</button>';
+            if(i<segs.length-1) html+='<span class="arr">→</span>';
+          });
+          box.innerHTML=html+'</div><p class="hint" style="margin-top:10px;">Model sekuensial: tidak ada cermin, tidak ada poros — alurnya satu arah dari pembuka ke penutup.</p>';
+        } else {
+          var W=340,H=340,cx=170,cy=170,R=118, pos=[];
+          var svg='<svg viewBox="0 0 340 340" width="100%" role="img" aria-label="Diagram busur model '+m.title+'" style="max-width:360px;display:block;margin:0 auto;">';
+          svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="var(--line)" stroke-dasharray="3 6"/>';
+          segs.forEach(function(s,i){ var a=-Math.PI/2 + i*(2*Math.PI/segs.length); pos.push([cx+R*Math.cos(a), cy+R*Math.sin(a)]); });
+          var drawn={};
+          segs.forEach(function(s,i){
+            if (typeof s.mirror==='number' && s.mirror!==i && !drawn[s.mirror+'-'+i]){
+              drawn[i+'-'+s.mirror]=1;
+              var p=pos[i], q=pos[s.mirror], mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2;
+              var kx=cx+(mx-cx)*0.45, ky=cy+(my-cy)*0.45;
+              svg+='<path d="M '+p[0].toFixed(1)+' '+p[1].toFixed(1)+' Q '+kx.toFixed(1)+' '+ky.toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" fill="none" stroke="'+(COLORS[s.pair]||'#888')+'" stroke-width="'+(i===selIdx()||s.mirror===selIdx()?3.2:1.6)+'" opacity="'+(i===selIdx()||s.mirror===selIdx()?1:0.45)+'"/>';
+            }
+          });
+          var piv=segs.findIndex(function(s){return s.pivot;});
+          if (piv>=0) svg+='<circle cx="'+cx+'" cy="'+cy+'" r="30" fill="#c49a2e"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#241a02">POROS</text>';
+          else svg+='<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="var(--gold)"/>';
+          segs.forEach(function(s,i){
+            var p=pos[i], col=s.pivot?'#c49a2e':(COLORS[s.pair]||'#888'), sel=i===selIdx();
+            svg+='<g class="arc-node" data-pick="'+i+'" tabindex="0" role="button" aria-label="'+s.lab+' '+s.ref+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel?17:14)+'" fill="'+col+'" stroke="'+(sel?'var(--ink)':'var(--card)')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" font-size="'+(s.lab.length>3?8.5:11)+'" fill="#fff">'+s.lab.replace('POROS','P')+'</text></g>';
+          });
+          box.innerHTML=svg+'</svg>';
+        }
+        box.querySelectorAll('[data-pick]').forEach(function(el){
+          el.addEventListener('click', function(){ pick(parseInt(el.getAttribute('data-pick'),10)); });
+        });
+      }
+      /* ---- evidence viewer ---- */
+      function side(s, title){
+        if(!s) return '<div class="ev-side"><p>—</p></div>';
+        return '<div class="ev-side"><span class="lab" style="color:'+(COLORS[s.pair]||'#888')+'">'+title+' · '+s.lab+' · '+s.ref+'</span><h4>'+s.theme+'</h4>'+
+          (s.ar?'<p class="ar" lang="ar" dir="rtl">'+s.ar+'</p>':'')+'<p>'+s.note+'</p></div>';
+      }
+      function renderEv(){
+        var body=document.getElementById('evBody'); if(!body) return;
+        var m=cur(), i=selIdx(), s=m.segments[i]; if(!s) return;
+        if (m.seq){
+          var prev=m.segments[i-1], next=m.segments[i+1];
+          body.innerHTML='<p style="font-size:13.5px;margin:0 0 8px;"><b>'+s.lab+' · '+s.ref+'</b> — '+s.theme+'</p><p style="font-size:13.5px;color:var(--ink-soft);margin:0;">Model sekuensial tidak berpasangan cermin. Konteksnya: '+(prev?('sebelumnya <b>'+prev.lab+'</b> ('+prev.ref+')'):'ini bagian pertama')+' → bagian ini → '+(next?('sesudahnya <b>'+next.lab+'</b> ('+next.ref+')'):'ini bagian terakhir')+'.</p>';
+          return;
+        }
+        if (s.pivot){ body.innerHTML=side(s,'POROS')+'<p style="font-size:13.5px;margin-top:8px;">Inilah titik baliknya — segmen yang dikelilingi semua pasangan. Bacalah tema poros ini sebagai pesan pusat menurut skema '+m.title.split('—')[0]+'.</p>'; return; }
+        if (typeof s.mirror==='number'){
+          body.innerHTML='<div class="ev-pair">'+side(s,'SEGMEN DIPILIH')+'<div class="ev-link">⇄</div>'+side(m.segments[s.mirror],'PASANGAN CERMINNYA')+'</div><p style="font-size:13px;color:var(--ink-soft);margin-top:8px;">Uji pasangannya: adakah kata, tema, atau adegan yang sama-sama muncul di kedua potongan ayat di atas? Itulah topangan yang dituntut lab sebelum status model dinaikkan.</p>';
+          return;
+        }
+        body.innerHTML=side(s,'SEGMEN DIPILIH');
+      }
+      /* ---- observers: model/segment changes ---- */
+      var mb=document.getElementById('mirrorBox'), dt=document.getElementById('segDetail');
+      if (mb) new MutationObserver(function(){ setTimeout(function(){renderArc(); renderEv();},30); }).observe(mb,{childList:true});
+      if (dt) new MutationObserver(function(){ setTimeout(function(){renderArc(); renderEv();},30); }).observe(dt,{childList:true});
+      renderArc(); renderEv();
+      /* ---- honeycomb -> explorer link ---- */
+      var sd=document.getElementById('surahDetail');
+      function qsOf(m){ var mm=(m.tab||'').match(/QS\s*(\d+)/); return mm?parseInt(mm[1],10):null; }
+      if (sd) new MutationObserver(function(){
+        if (sd.querySelector('[data-goto-model]')) return;
+        if (typeof curSurah==='undefined') return;
+        var m=MODELS.find(function(x){ return qsOf(x)===curSurah; });
+        if(!m) return;
+        var b=document.createElement('button'); b.type='button'; b.className='dlbtn'; b.setAttribute('data-goto-model','1');
+        b.textContent='Buka model surah ini di Penjelajah →';
+        b.addEventListener('click', function(){
+          var tab=document.querySelector('#modelTabs button[data-mid="'+m.id+'"]');
+          if(tab){ tab.hidden=false; tab.click(); }
+          document.getElementById('penjelajah').scrollIntoView({behavior:'smooth'});
+        });
+        sd.appendChild(b);
+      }).observe(sd,{childList:true});
+      /* ---- compare ---- */
+      var cA=document.getElementById('cmpA'), cB=document.getElementById('cmpB');
+      if (cA && cB){
+        MODELS.forEach(function(m){
+          [cA,cB].forEach(function(sel){ var o=document.createElement('option'); o.value=m.id; o.textContent=m.tab+' — '+(m.seq?'sekuensial':'cincin')+' · '+(m.status==='val'?'tervalidasi':'draf'); sel.appendChild(o); });
+        });
+        function col(el, id){
+          var m=MODELS.find(function(x){return x.id===id;}); if(!m) return;
+          var html='<h4>'+m.title+'</h4>';
+          m.segments.forEach(function(s){ html+='<div class="cmp-row'+(s.pivot?' piv':'')+'"><span class="r">'+s.lab+' · '+s.ref+'</span><span>'+s.theme+'</span></div>'; });
+          el.innerHTML=html;
+        }
+        function upd(){ col(document.getElementById('cmpColA'), cA.value); col(document.getElementById('cmpColB'), cB.value); }
+        cA.addEventListener('change', upd); cB.addEventListener('change', upd);
+        if (MODELS.find(function(x){return x.id==='kahf';})) cA.value='kahf';
+        if (MODELS.find(function(x){return x.id==='kahfIslahi';})) cB.value='kahfIslahi';
+        upd();
+      }
+      /* ---- citation + downloads ---- */
+      var cb=document.getElementById('citeBtn');
+      if (cb) cb.addEventListener('click', function(){
+        var t=document.getElementById('citeTxt').textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(t);
+        cb.textContent='Sitasi tersalin ✓'; setTimeout(function(){cb.textContent='Salin sitasi';},1800);
+      });
+      function dl(name, content, type){
+        var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type:type})); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+      }
+      var dj=document.getElementById('dlJson');
+      if (dj) dj.addEventListener('click', function(){ dl('geometryqu-models.json', JSON.stringify({lab:'geometryqu', exported:new Date().toISOString(), models:MODELS}, null, 2), 'application/json'); });
+      var dc=document.getElementById('dlCsv');
+      if (dc) dc.addEventListener('click', function(){
+        function q(v){ return '"'+String(v||'').replace(/<[^>]+>/g,'').replace(/"/g,'""')+'"'; }
+        var rows=[['id','tab','jenis','status','jumlah_segmen','judul'].join(',')];
+        MODELS.forEach(function(m){ rows.push([m.id, q(m.tab), m.seq?'sekuensial':'cincin', m.status, m.segments.length, q(m.title)].join(',')); });
+        dl('geometryqu-models.csv', rows.join('\n'), 'text/csv');
+      });
+      /* ---- glossary tooltips on section intros (first occurrence each) ---- */
+      var DEFS={
+        'komposisi cincin':'Susunan bercermin A → B → C → poros → C′ → B′ → A′.',
+        'kiasmus':'Nama lain komposisi cincin: susunan yang berbalik di tengah.',
+        'poros':'Titik balik di tengah cincin — di sinilah pesan pusat biasanya diletakkan.',
+        'munāsabah':'Ilmu keterkaitan ayat dan surah: mengapa susunannya demikian.',
+        'munasabah':'Ilmu keterkaitan ayat dan surah: mengapa susunannya demikian.',
+        'naẓm':'Gagasan bahwa susunan mushaf itu sendiri bermakna dan utuh (Farahi–Islahi).',
+        'ʿamūd':'Tema poros yang mengikat satu kelompok surah dalam kerangka Islahi.',
+        'sekuensial':'Berurutan satu arah — bukan cincin: tanpa cermin, tanpa poros.'
+      };
+      document.querySelectorAll('.sec-sub').forEach(function(el){
+        Object.keys(DEFS).forEach(function(term){
+          var walker=document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          var node;
+          while((node=walker.nextNode())){
+            var idx=node.nodeValue.toLowerCase().indexOf(term);
+            if(idx>=0){
+              var span=document.createElement('span'); span.className='term-tip'; span.tabIndex=0; span.setAttribute('data-def', DEFS[term]); span.textContent=node.nodeValue.slice(idx, idx+term.length);
+              var after=document.createTextNode(node.nodeValue.slice(idx+term.length));
+              node.nodeValue=node.nodeValue.slice(0, idx);
+              node.parentNode.insertBefore(span, node.nextSibling); node.parentNode.insertBefore(after, span.nextSibling);
+              break;
+            }
+          }
+        });
+      });
     })();
     </script>
   </body>
