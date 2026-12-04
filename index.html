@@ -262,6 +262,46 @@
       html[dir="rtl"] .hero-nav a, html[dir="rtl"] .tabs button{ letter-spacing:0; }
       .foot-links{ display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; font-size:15px; }
       .foot-links a{ display:inline-flex; align-items:center; min-height:36px; }
+
+      /* ===== v2: keterbacaan & visual ===== */
+      .stickybar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+      .stickybar .in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+      .stickybar a{font-size:13.5px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:999px;color:var(--ink-soft)}
+      .stickybar a.on{background:var(--teal);color:#fff}
+      .stickybar .sp{flex:1}
+      .modebtn{font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+      #progress{height:3px;background:var(--gold-bright);width:0}
+      .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 4px}
+      @media(max-width:760px){.paths{grid-template-columns:1fr}}
+      .path{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:16px 18px;color:var(--teal-ink)}
+      .path b{display:block;font-size:16px;margin-bottom:4px}.path p{margin:0 0 10px;font-size:14px;opacity:.92}
+      .path a{color:#fff;font-weight:700;font-size:14px}
+      .path .mins{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright)}
+      .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+      .toolbar input[type=search]{flex:1;min-width:210px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14.5px}
+      .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer}
+      .chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+      .tcount{font-size:13.5px;color:var(--ink-soft);margin:0 0 10px}
+      .tabs button[hidden]{display:none!important}
+      body.mode-ringkas .src{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      body.mode-ringkas .dev-notes{display:none}
+      .stackbar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:16px 0 8px;border:1px solid var(--line)}
+      .stackbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden}
+      .sb-val{background:#177245}.sb-draf{background:#c49a2e;color:#241a02!important}.sb-part{background:#3f6390}
+      .visual-strip{display:flex;gap:6px;align-items:stretch;margin:14px 0}
+      .visual-strip .seg{flex:1;text-align:center;padding:10px 6px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);font-size:12.5px}
+      .visual-strip .seg b{display:block;font-size:15px}
+      .cmp{margin:6px 0 14px}.cmp .lbl{font-size:13px;font-weight:700;margin-bottom:4px}
+      .cmp .bar{display:flex;height:22px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+      .cmp .bar div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+      .timeline{display:flex;gap:0;overflow-x:auto;padding:8px 0 4px}
+      .tl{flex:1;min-width:118px;text-align:center;padding:12px 8px;border-top:3px solid var(--gold);position:relative;font-size:12.5px}
+      .tl b{display:block;font-size:13.5px}.tl span{color:var(--ink-soft)}
+      .chain{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:12px 0;font-size:13px}
+      .chain .node{background:var(--teal);color:#fff;border-radius:999px;padding:4px 10px;font-weight:700}
+      .chain .arr{color:var(--gold);font-weight:700}
+      #toTop{position:fixed;right:16px;bottom:16px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--teal);color:#fff;font-size:19px;cursor:pointer;box-shadow:var(--shadow)}
+      details.dev-notes summary::-webkit-details-marker{display:none}
     </style>
   </head>
   <body>
@@ -317,6 +357,12 @@
             <figcaption data-i18n="figCap">Komposisi cincin: pasangan cermin A↔A′, B↔B′, C↔C′ mengelilingi satu poros di tengah. Kedudukan poros sering menjadi titik berat makna surah.</figcaption>
           </figure>
         </div>
+        
+        <div class="paths" aria-label="Pilih jalur belajar">
+          <div class="path"><span class="mins">Jalur 1 · ±5 menit · Pemula</span><b>Baru pertama kali?</b><p>Pahami dulu apa itu cincin lewat satu contoh paling sederhana: Al-Fatihah dan porosnya di ayat 5.</p><a href="#cincin">Mulai dari pengertian cincin →</a></div>
+          <div class="path"><span class="mins">Jalur 2 · ±15 menit · Penjelajah</span><b>Ingin melihat polanya?</b><p>Buka Penjelajah Model, klik batang-batangnya, lalu lihat seluruh 114 surah dalam satu sarang lebah.</p><a href="#penjelajah">Ke Penjelajah Model →</a></div>
+          <div class="path"><span class="mins">Jalur 3 · Peneliti</span><b>Ingin menguji klaimnya?</b><p>Periksa status validasi tiap model, bandingkan skema QS Maryam yang saling berbeda, dan baca catatan datanya.</p><a href="#validasi">Ke lapis validasi →</a></div>
+        </div>
         <div class="stats" role="list" aria-label="Angka kunci lab">
           <div class="stat" role="listitem"><b>165</b><span data-i18n="stat1">model cincin &amp; struktur surah dalam prototipe riset</span></div>
           <div class="stat" role="listitem"><b>114</b><span data-i18n="statB">surah terpetakan dalam sarang lebah</span></div>
@@ -328,11 +374,20 @@
       </div>
     </header>
 
+    <div class="stickybar"><div id="progress"></div><div class="in">
+      <a href="#cincin" data-spy="cincin">1 · Cincin</a><a href="#penjelajah" data-spy="penjelajah">2 · Penjelajah</a><a href="#sarang" data-spy="sarang">3 · Sarang Lebah</a><a href="#lapisan" data-spy="lapisan">4 · Munasabah</a><a href="#validasi" data-spy="validasi">5 · Validasi</a><a href="#sumber" data-spy="sumber">6 · Tokoh</a><a href="#istilah" data-spy="istilah">7 · Istilah</a>
+      <span class="sp"></span><button type="button" class="modebtn" id="modeBtn" aria-pressed="false" title="Ringkas: sembunyikan catatan teknis &amp; persingkat sumber. Lengkap: tampilkan semua.">Mode: Lengkap</button>
+    </div></div>
+    <button type="button" id="toTop" aria-label="Kembali ke atas" hidden>↑</button>
+
     <main class="wrap">
       <!-- ============ 1 · APA ITU CINCIN ============ -->
       <section class="blk" id="cincin">
         <div class="sec-head"><span class="no">1</span><h2 data-i18n="s1h">Apa itu komposisi cincin?</h2></div>
         <p class="sec-sub" data-i18n="s1sub">Komposisi cincin (<i>ring composition</i>) adalah susunan teks kuno yang dikenal juga sebagai <b>kiasmus</b>: paruh pertama berjalan maju A → B → C, lalu teks berbalik di satu <b>poros</b>, dan paruh kedua berjalan pulang C′ → B′ → A′. Pasangan yang bercermin biasanya berbagi kata kunci, tema, atau adegan yang sama — pembuka dijawab penutup, dan makna terberat diletakkan di tengah, bukan di akhir.</p>
+        <div class="visual-strip" role="img" aria-label="Anatomi cincin: A B C menuju poros, lalu C aksen B aksen A aksen">
+          <div class="seg"><b>A</b>Pembuka</div><div class="seg"><b>B</b>Pengembangan</div><div class="seg"><b>C</b>Mendekati pusat</div><div class="seg" style="background:var(--gold-bright);color:#241a02;border-color:var(--gold)"><b>POROS</b>Pesan pusat</div><div class="seg"><b>C′</b>Menjawab C</div><div class="seg"><b>B′</b>Menjawab B</div><div class="seg"><b>A′</b>Penutup · menjawab A</div>
+        </div>
         <div class="explain-grid">
           <div class="card ringbox">
             <svg id="ringSvg" viewBox="0 0 400 330" role="img" aria-label="Diagram interaktif komposisi cincin"></svg>
@@ -360,18 +415,39 @@
       <section class="blk" id="penjelajah">
         <div class="sec-head"><span class="no">2</span><h2 data-i18n="s2h">Penjelajah model cincin</h2></div>
         <p class="sec-sub" data-i18n="s2sub">Sebanyak 51 model pilihan dari prototipe riset — enam cincin dan 45 struktur <b>sekuensial</b> Islahi — ditampilkan persis sebagaimana skemanya diusulkan sumbernya. Pada model cincin, batang yang sejajar warnanya adalah pasangan cermin dan batang berbingkai emas adalah poros; model sekuensial tidak bercermin — bagian-bagiannya berjalan berurutan tanpa poros. <b>Klik satu batang</b> untuk membaca tema dan catatannya.</p>
+        
+        <div class="toolbar" role="group" aria-label="Cari dan saring model">
+          <input type="search" id="modelSearch" placeholder="Cari model… mis. Yusuf, Kahf, Islahi, QS 44" aria-label="Cari model">
+          <button type="button" class="chip" data-mfilter="all" aria-pressed="true">Semua (51)</button>
+          <button type="button" class="chip" data-mfilter="ring" aria-pressed="false">Cincin saja</button>
+          <button type="button" class="chip" data-mfilter="seq" aria-pressed="false">Sekuensial saja</button>
+          <button type="button" class="chip" data-mfilter="val" aria-pressed="false">Tervalidasi</button>
+          <button type="button" class="chip" data-mfilter="draf" aria-pressed="false">Draf</button>
+        </div>
+        <p class="tcount" id="modelCount" aria-live="polite"></p>
+        <p class="axis-note" style="margin:0 0 12px;">💡 <b>Untuk pemula, mulai dari QS 1 · Al-Fatihah</b> — cincin terkecil dan paling mudah dilihat. Model <b>sekuensial</b> bukan cincin: bagian-bagiannya berurutan, tanpa cermin dan tanpa poros.</p>
         <div class="tabs" role="tablist" aria-label="Pilih model" id="modelTabs"></div>
         <div class="card model-head" id="modelHead"></div>
         <div class="explorer-grid">
           <div class="card mirror" id="mirrorBox" role="tabpanel" aria-label="Diagram batang cermin"></div>
           <div class="card detail" id="segDetail" aria-live="polite"></div>
         </div>
-        <div class="card ring-note" style="margin-top:16px;" data-i18n="sync7"><b>Catatan sinkronisasi Gelombang 7:</b> 34 tab Islahi terbaru di atas — QS 43–49, 58–67, 69, 73–76, 79, 81–86, 89, 90, 92, 96, dan 98 — adalah struktur <b>sekuensial</b> (berurutan), <b>bukan</b> cincin dan tanpa pusat, berstatus <b>TERVALIDASI (atribusi)</b> dari <i>Tadabbur-i Qur'an</i> Islahi, terjemahan Inggris Saleem, “Analysis of the Discourse”. Di prototipe riset, ke-34 model ini sudah berada di lapisan data, tetapi tombol pemilihnya di sana masih menunggu persetujuan pengguna. Soal terjemahan Indonesia per ayat: untuk 14 surah (44, 61, 73, 75, 76, 79, 82, 84, 86, 89, 90, 92, 96, 98) terjemahannya diiris ulang dari terjemahan DRAF prototipe yang sudah ada dan tetap <b>DRAF</b> (Kemenag 2019/Saheeh, belum terverifikasi ke cetakan resmi); untuk 20 surah lainnya (43, 45, 46, 47, 48, 49, 58, 59, 60, 62, 63, 64, 65, 66, 67, 69, 74, 81, 83, 85) terjemahannya masih menunggu pengisian — keterangan per model tercantum pada baris sumber tiap tab.</div>
-        <div class="card ring-note" style="margin-top:16px;" data-i18n="sync8"><b>Catatan sinkronisasi Gelombang 8:</b> 8 tab baru di atas — tujuh struktur <b>sekuensial</b> Islahi (QS 5 Al-Ma'idah, QS 15 Al-Hijr, QS 18 Al-Kahf, QS 23 Al-Mu'minun, QS 28 Al-Qasas, QS 32 As-Sajdah, QS 34 Saba') dan satu varian <b>cincin</b> QS 91 Ash-Shams dari Alsulaimi (2020) berstatus <b>DRAF</b> (skema; atribusi TERVALIDASI) — adalah tambahan di atas model-model Gelombang 7. Ketujuh model Islahi berstatus <b>TERVALIDASI (atribusi)</b> dari <i>Tadabbur-i Qur'an</i>, terjemahan Inggris Saleem, dan ditegaskan <b>berurutan, bukan cincin</b>, tanpa pusat; model-model cincin yang sudah ada untuk surah-surah itu tidak berubah. Soal terjemahan Indonesia per ayat: untuk 4 model (QS 15, QS 32, QS 34, dan varian cincin QS 91) terjemahannya diiris ulang dari terjemahan DRAF prototipe yang sudah ada dan tetap <b>DRAF</b> (Kemenag 2019/Saheeh, belum terverifikasi ke cetakan resmi); untuk 4 model lainnya terjemahannya masih menunggu pengisian (pada QS 23 Al-Mu'minun, bagian 1 sudah terisi dari irisan model yang sudah ada dan tetap DRAF, sedangkan bagian 2–7 masih menunggu) — keterangan per model tercantum pada baris sumber tiap tab.</div>
+        <details class="card ring-note dev-notes" style="margin-top:16px;"><summary style="cursor:pointer;font-weight:700;">Catatan data &amp; versi — untuk peneliti (klik untuk membuka)</summary><div style="margin-top:10px;" data-i18n="sync7"><b>Catatan sinkronisasi Gelombang 7:</b> 34 tab Islahi terbaru di atas — QS 43–49, 58–67, 69, 73–76, 79, 81–86, 89, 90, 92, 96, dan 98 — adalah struktur <b>sekuensial</b> (berurutan), <b>bukan</b> cincin dan tanpa pusat, berstatus <b>TERVALIDASI (atribusi)</b> dari <i>Tadabbur-i Qur'an</i> Islahi, terjemahan Inggris Saleem, “Analysis of the Discourse”. Di prototipe riset, ke-34 model ini sudah berada di lapisan data, tetapi tombol pemilihnya di sana masih menunggu persetujuan pengguna. Soal terjemahan Indonesia per ayat: untuk 14 surah (44, 61, 73, 75, 76, 79, 82, 84, 86, 89, 90, 92, 96, 98) terjemahannya diiris ulang dari terjemahan DRAF prototipe yang sudah ada dan tetap <b>DRAF</b> (Kemenag 2019/Saheeh, belum terverifikasi ke cetakan resmi); untuk 20 surah lainnya (43, 45, 46, 47, 48, 49, 58, 59, 60, 62, 63, 64, 65, 66, 67, 69, 74, 81, 83, 85) terjemahannya masih menunggu pengisian — keterangan per model tercantum pada baris sumber tiap tab.</div>
+        </div><div style="margin-top:10px;" data-i18n="sync8"><b>Catatan sinkronisasi Gelombang 8:</b> 8 tab baru di atas — tujuh struktur <b>sekuensial</b> Islahi (QS 5 Al-Ma'idah, QS 15 Al-Hijr, QS 18 Al-Kahf, QS 23 Al-Mu'minun, QS 28 Al-Qasas, QS 32 As-Sajdah, QS 34 Saba') dan satu varian <b>cincin</b> QS 91 Ash-Shams dari Alsulaimi (2020) berstatus <b>DRAF</b> (skema; atribusi TERVALIDASI) — adalah tambahan di atas model-model Gelombang 7. Ketujuh model Islahi berstatus <b>TERVALIDASI (atribusi)</b> dari <i>Tadabbur-i Qur'an</i>, terjemahan Inggris Saleem, dan ditegaskan <b>berurutan, bukan cincin</b>, tanpa pusat; model-model cincin yang sudah ada untuk surah-surah itu tidak berubah. Soal terjemahan Indonesia per ayat: untuk 4 model (QS 15, QS 32, QS 34, dan varian cincin QS 91) terjemahannya diiris ulang dari terjemahan DRAF prototipe yang sudah ada dan tetap <b>DRAF</b> (Kemenag 2019/Saheeh, belum terverifikasi ke cetakan resmi); untuk 4 model lainnya terjemahannya masih menunggu pengisian (pada QS 23 Al-Mu'minun, bagian 1 sudah terisi dari irisan model yang sudah ada dan tetap DRAF, sedangkan bagian 2–7 masih menunggu) — keterangan per model tercantum pada baris sumber tiap tab.</div></details>
 
         <div class="subhead" id="maryam">
           <h3 data-i18n="marH">Satu surah, banyak bacaan: QS Maryam (19)</h3>
           <p data-i18n="marP">Tidak ada surah yang memperlihatkan perbedaan antar-sarjana sejelas Maryam. Untuk satu surah yang sama, para sarjana mengajukan skema yang tidak saling cocok — cincin, dua bagian, tiga sekuens, sampai penolakan eksplisit terhadap cincin. Lab mencatat semuanya, masing-masing dengan statusnya:</p>
+        </div>
+        
+        <div class="card" style="padding:18px 20px;margin-bottom:16px;">
+          <h3 style="font-size:16.5px;margin-bottom:6px;">Perbandingan visual — QS Maryam (98 ayat)</h3>
+          <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 12px;">Lebar batang sebanding dengan jumlah ayat. Lihat bagaimana sarjana yang berbeda memotong surah yang sama dengan cara yang sama sekali berbeda:</p>
+          <div class="cmp"><div class="lbl">Neuwirth — dua bagian</div><div class="bar"><div style="width:66.3%;background:#0e7a66">1–65</div><div style="width:33.7%;background:#b4562f">66–98</div></div></div>
+          <div class="cmp"><div class="lbl">Cuypers &amp; Zahniser (2024) — tiga sekuens</div><div class="bar"><div style="width:64.3%;background:#0e7a66">1–63</div><div style="width:11.2%;background:#c49a2e;color:#241a02">64–74</div><div style="width:24.5%;background:#3f6390">75–98</div></div></div>
+          <div class="cmp"><div class="lbl">Abdel Haleem (2020) — 16 seksi dalam 2 bagian (bukan cincin)</div><div class="bar"><div style="width:50%;background:#6d4a7a">Bagian I · 8 seksi</div><div style="width:50%;background:#96700f">Bagian II · 8 seksi</div></div></div>
+          <div class="cmp"><div class="lbl">“Heavenly Order” — cincin, pusat di ayat 13b (kisah Yahya)</div><div class="bar"><div style="width:13%;background:#0e7a66">2–13a</div><div style="width:8%;background:#c49a2e;color:#241a02;font-size:10px">13b ◆</div><div style="width:79%;background:#b4562f">14–98 · pasangan cerminnya</div></div></div>
+          <p style="font-size:12.5px;color:var(--ink-soft);margin:8px 0 0;">Batang terakhir disederhanakan untuk menunjukkan letak porosnya; rincian pasangan lengkapnya ada di kartu skema di bawah.</p>
         </div>
         <div class="schemes">
           <article class="card scheme">
@@ -449,6 +525,12 @@
       <section class="blk" id="lapisan">
         <div class="sec-head"><span class="no">4</span><h2 data-i18n="s4h">Tujuh lapis munasabah antar-surah</h2></div>
         <p class="sec-sub" data-i18n="s4sub">Geometri tidak berhenti di dalam satu surah. Tradisi <i>munāsabah</i> — ilmu keterkaitan ayat dan surah — membaca juga hubungan <b>antar</b>-surah: mengapa surah ini diletakkan sesudah surah itu. Lab ini menyusun tujuh lapisan bacaan tersebut, masing-masing dengan status validasinya sendiri. Lima lapisan teratas terverifikasi sebagai lapisan; dua lapisan terbawah masih draf.</p>
+        
+        <div class="card" style="padding:16px 20px;margin-bottom:16px;">
+          <b style="font-size:15px;">Gambaran besarnya — satu rantai 114 surah:</b>
+          <div class="chain"><span class="node">1 Al-Fatihah</span><span class="arr">→</span><span class="node">2 Al-Baqarah</span><span class="arr">→</span><span class="node">3 Āli ʿImrān</span><span class="arr">→ … 113 kaitan … →</span><span class="node">113 Al-Falaq</span><span class="arr">→</span><span class="node">114 An-Nās</span></div>
+          <p style="font-size:13.5px;color:var(--ink-soft);margin:0;">Tujuh lapisan di bawah membaca rantai yang sama dari sudut berbeda: pengelompokan, kaitan antar-tetangga, bingkai awal–akhir, sampai pasangan jarak jauh — contohnya <b>QS 19 Maryam ↔ QS 42 asy-Syūrā</b> yang melompat jauh melintasi mushaf (Lapisan 7).</p>
+        </div>
         <div class="layers">
           <article class="card layer">
             <div class="who" data-i18n="lay1w">Lapisan 1 · Islahi</div>
@@ -498,6 +580,10 @@
       <section class="blk" id="validasi">
         <div class="sec-head"><span class="no">5</span><h2 data-i18n="s5h">Lapis validasi: mana yang sudah pasti, mana yang masih usulan</h2></div>
         <p class="sec-sub" data-i18n="s5sub">Setiap klaim di lab ini dipisah dua: <b>teks ayat</b> yang dirujuk — mengikuti mushaf standar — dan <b>pemetaan struktural</b> — usulan bacaan seorang sarjana. Yang kedua selalu berlabel, dan labelnya hanya naik setelah sumber primernya dibaca langsung dan diperiksa. Dari <b>165 model</b> di prototipe riset saat ini, <b>100 berstatus hijau</b> — 50 TERVALIDASI dan 50 TERVALIDASI (atribusi) — <b>63 berstatus DRAF</b>, dan <b>2 SEBAGIAN TERVALIDASI</b>.</p>
+        <div class="stackbar" role="img" aria-label="Dari 165 model: 100 tervalidasi, 63 draf, 2 sebagian tervalidasi">
+          <div class="sb-val" style="width:60.6%">100 tervalidasi (60,6%)</div><div class="sb-draf" style="width:38.2%">63 draf (38,2%)</div><div class="sb-part" style="width:1.2%"></div>
+        </div>
+        <p class="axis-note" style="margin:0 0 14px;">2 model sisanya (1,2%, batang biru kecil di ujung kanan) berstatus <b>sebagian tervalidasi</b>. Jadi: mayoritas model sudah diperiksa dari sumber primernya — tetapi lebih dari sepertiganya masih usulan yang belum tuntas.</p>
         <div class="val-grid">
           <div class="card val-card"><span class="badge badge-val" data-i18n="stVal">TERVALIDASI</span><h3 data-i18n="v1h">Sudah dibaca dari sumbernya</h3><p data-i18n="v1p">Atribusi dan/atau skemanya telah diperiksa langsung pada sumber primer — buku atau artikel aslinya — bukan dari kutipan sekunder. Contoh: skema Al-Fatihah Farrin 2014 dan cincin Yusuf Qureshi 2017.</p></div>
           <div class="card val-card"><span class="badge badge-draf" data-i18n="stDraf">DRAF</span><h3 data-i18n="v2h">Usulan yang belum tuntas diperiksa</h3><p data-i18n="v2p">Skemanya tercatat dari literatur, tetapi sumber primernya belum dibaca langsung, halamannya belum terkonfirmasi, atau pemeriksaannya belum selesai. Model draf tetap ditampilkan — dengan labelnya — agar pembaca tahu persis statusnya.</p></div>
@@ -510,6 +596,19 @@
       <section class="blk" id="sumber">
         <div class="sec-head"><span class="no">6</span><h2 data-i18n="s6h">Tokoh &amp; sumber utama</h2></div>
         <p class="sec-sub" data-i18n="s6sub">Model-model di lab ini bukan temuan lab sendiri — semuanya usulan para sarjana, klasik dan modern, yang dicatat dengan atribusinya masing-masing.</p>
+        
+        <div class="card" style="padding:14px 18px 6px;margin-bottom:16px;">
+          <b style="font-size:15px;">Garis waktu — 700 tahun tradisi membaca pola:</b>
+          <div class="timeline">
+            <div class="tl"><b>±708 H / 1308 M</b>Al-Gharnāthī<span> · al-Burhān</span></div>
+            <div class="tl"><b>Abad ke-15</b>Al-Biqāʿī<span> · Naẓm ad-Durar</span></div>
+            <div class="tl"><b>1505 M</b>As-Suyūṭī<span> · Tanasuq &amp; Marāṣid</span></div>
+            <div class="tl"><b>1986</b>Mustansir Mir<span> · Coherence</span></div>
+            <div class="tl"><b>Abad ke-20</b>Islahi<span> · Tadabbur (murid Farahi)</span></div>
+            <div class="tl"><b>2014–2017</b>Farrin · Qureshi<span> · cincin modern</span></div>
+            <div class="tl"><b>2017</b>Sinai<span> · kritik cincin</span></div>
+          </div>
+        </div>
         <div class="scholars">
           <article class="card scholar"><h3>Raymond Farrin</h3><div class="work">Structure and Qur'anic Interpretation (2014)</div><p data-i18n="sch1">Skema cincin Al-Fatihah, Al-Baqarah tujuh bagian (dengan varian sembilan bagian, 2010), Ali 'Imran, An-Nisa', dan banyak surah lain; juga peta pasangan &amp; kelompok surah di Appendix B–C bukunya.</p></article>
           <article class="card scholar"><h3>Michel Cuypers</h3><div class="work">The Banquet · A Qur'anic Apocalypse</div><p data-i18n="sch2">Retorika Semit dan skema konsentris untuk Juz 'Amma (QS 81–114) serta sejumlah surah lain — sekaligus penolak skema kiasmus QS 112 yang pernah diusulkan orang lain.</p></article>
@@ -1436,7 +1535,7 @@
 
       MODELS.forEach(function(m, i){
         var b = document.createElement('button');
-        b.type = 'button'; b.role = 'tab'; b.textContent = tabFor(m); b.setAttribute('data-mid', m.id);
+        b.type = 'button'; b.role = 'tab'; b.textContent = tabFor(m); b.setAttribute('data-mid', m.id); b.setAttribute('data-seq', m.seq ? '1' : '0'); b.setAttribute('data-status', m.status || ''); b.title = (m.seq ? 'Struktur sekuensial (bukan cincin)' : 'Model cincin') + ' · ' + (m.status === 'val' ? 'Tervalidasi' : 'Draf');
         b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
         b.addEventListener('click', function(){
           tabsEl.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-selected','false'); });
@@ -1713,6 +1812,54 @@
         window._applyFilters = applyFilters;
       })();
       applyLang(LANG);
+    </script>
+
+    <script>
+    /* ===== v2 add-on: filter penjelajah, mode baca, navigasi ===== */
+    (function(){
+      var tabsEl=document.getElementById('modelTabs'), search=document.getElementById('modelSearch'),
+          count=document.getElementById('modelCount'), filter='all';
+      function apply(){
+        if(!tabsEl) return; var q=(search.value||'').trim().toLowerCase(), shown=0, total=0;
+        tabsEl.querySelectorAll('button').forEach(function(b){
+          total++;
+          var okF = filter==='all' || (filter==='ring' && b.getAttribute('data-seq')==='0') ||
+                    (filter==='seq' && b.getAttribute('data-seq')==='1') ||
+                    (filter==='val' && b.getAttribute('data-status')==='val') ||
+                    (filter==='draf' && b.getAttribute('data-status')!=='val');
+          var okQ = !q || b.textContent.toLowerCase().indexOf(q)!==-1;
+          b.hidden = !(okF && okQ); if(!b.hidden) shown++;
+        });
+        if(count) count.textContent = 'Menampilkan ' + shown + ' dari ' + total + ' model' +
+          (filter==='seq' ? ' — struktur sekuensial Islahi (bukan cincin)' : filter==='ring' ? ' — model cincin saja' : '') +
+          (q ? ' untuk pencarian “' + search.value.trim() + '”' : '') + '.';
+      }
+      if(search) search.addEventListener('input', apply);
+      document.querySelectorAll('[data-mfilter]').forEach(function(c){
+        c.addEventListener('click', function(){
+          document.querySelectorAll('[data-mfilter]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+          c.setAttribute('aria-pressed','true'); filter=c.getAttribute('data-mfilter'); apply();
+        });
+      });
+      apply();
+      var modeBtn=document.getElementById('modeBtn');
+      if(modeBtn) modeBtn.addEventListener('click', function(){
+        var ringkas=document.body.classList.toggle('mode-ringkas');
+        modeBtn.textContent='Mode: '+(ringkas?'Ringkas':'Lengkap'); modeBtn.setAttribute('aria-pressed', ringkas?'true':'false');
+      });
+      var toTop=document.getElementById('toTop'), prog=document.getElementById('progress');
+      window.addEventListener('scroll', function(){
+        var max=document.documentElement.scrollHeight-innerHeight;
+        if(prog) prog.style.width=(max>0? (scrollY/max*100):0)+'%';
+        if(toTop) toTop.hidden = scrollY<600;
+        var cur='cincin';
+        ['cincin','penjelajah','sarang','lapisan','validasi','sumber','istilah'].forEach(function(id){
+          var el=document.getElementById(id); if(el && el.getBoundingClientRect().top<180) cur=id;
+        });
+        document.querySelectorAll('[data-spy]').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-spy')===cur); });
+      }, {passive:true});
+      if(toTop) toTop.addEventListener('click', function(){ scrollTo({top:0, behavior:'smooth'}); });
+    })();
     </script>
   </body>
 </html>
