@@ -1,0 +1,50 @@
+# geometryqu — Lab Geometri Al-Qur'an
+
+Lab publik untuk membaca susunan Al-Qur'an sebagai pola: **komposisi cincin**
+(kiasmus) di dalam surah, **sarang lebah 114 surah**, dan **tujuh lapis
+munasabah** antar-surah.
+
+**Lab live:** https://sayyidaladam.github.io/geometryqu/
+
+## Isi lab
+
+- **Penjelajah model** — 51 model pilihan dari prototipe riset (165 model):
+  cincin Farrin, Cuypers, Qureshi, dkk. dan struktur sekuensial Islahi,
+  masing-masing dengan atribusi sumber dan status validasinya.
+- **Diagram busur & bukti pasangan** — cincin digambar sebagai lingkaran;
+  klaim pasangan cermin dapat diuji langsung pada potongan ayatnya.
+- **Alat banding dua skema** — dua model berdampingan, termasuk dua bacaan
+  berbeda untuk surah yang sama (mis. Al-Kahf cincin vs. Al-Kahf Islahi).
+- **Sarang lebah** — 114 surah dalam 19 sel heksagon menurut tujuh kelompok
+  Islahi, dengan cakupan bingkai Marasid al-Matali' al-Suyuti (92/114).
+- **Peta kaitan munasabah** — rantai 113 kaitan antar-surah (al-Burhan
+  al-Gharnathi; Tanasuq al-Durar al-Suyuti) dalam satu peta interaktif.
+- **Lapis validasi** — metodologi tiga langkah kenaikan status model,
+  dataset yang dapat diunduh (JSON/CSV), dan cara mengutip lab.
+
+## Bahasa
+
+Antarmuka dan seluruh isi model tersedia dalam tiga bahasa —
+**Indonesia · English · العربية** (RTL penuh untuk Arab) — melalui pengalih
+bahasa di bagian atas halaman. Konsistensi terjemahannya dijaga oleh
+`scripts/check_i18n.py` yang berjalan di CI pada setiap push.
+
+## Kejujuran status
+
+Setiap model berlabel **TERVALIDASI**, **TERVALIDASI (atribusi)**, **DRAF**,
+atau **DIPERSELISIHKAN**, dan label hanya naik setelah sumber primernya dibaca
+langsung. Ringkasan kaitan pada peta munasabah masuk bertahap seiring
+ekstraksinya; kaitan yang belum terisi ditandai apa adanya di halaman.
+
+## Sitasi
+
+> Al Adam, Ahmad Sayyid. *geometryqu — Lab Geometri Al-Qur'an: komposisi
+> cincin, sarang lebah 114 surah, dan lapis munasabah.*
+> https://sayyidaladam.github.io/geometryqu/ (status model per Desember 2026).
+
+## Terkait
+
+Lab ini adalah pintu baca publik dari prototipe geometri **Lab Korpus
+Al-Qur'an** — lihat repositori
+[nazm-corpus](https://github.com/Sayyidaladam/nazm-corpus) untuk standar,
+dossier, dan keputusan validasi lengkapnya.
