@@ -1,5 +1,8 @@
 # Catatan Bacaan UCR — geometryqu
 
+**Koreksi audit (11 Des 2026).** Audit terhadap halaman penerbit menemukan kekeliruan metadata/daftar isi pada versi awal catatan ini; bagian yang keliru sudah dibetulkan di bawah dan jejak koreksi ini dipertahankan terbuka.
+
+
 Tiga referensi digital dari perpustakaan UC Riverside (UC Library Search), diakses dan diverifikasi terbuka dengan akun UCR pada 11 Desember 2026 untuk klaster geometryqu + nazm-corpus. Semua akses bersifat online langsung, tanpa permintaan fisik dan tanpa unduhan isi buku. Ringkasan di bawah adalah parafrase dari abstrak, pengantar, dan daftar isi yang ditampilkan platform penerbit/katalog; tidak ada kutipan langsung. Bibliografi BibTeX pendamping: `bibliografi-ucr-quran.bib` di folder yang sama.
 
 Catatan kejujuran metadata: metadata yang tidak ditampilkan katalog/platform tidak dikarang; lihat catatan per judul.
@@ -10,7 +13,7 @@ Catatan kejujuran metadata: metadata yang tidak ditampilkan katalog/platform tid
 
 ### 1. *Structural Dividers in the Qur'an*, ed. Marianna Klar (Routledge, 2020)
 
-**Metadata.** Editor Marianna Klar; Routledge (Taylor & Francis), London; edisi 1, pertama terbit 2020, eBook 7 Oktober 2020; 320 halaman; eBook ISBN 9781003010456; DOI [10.4324/9781003010456](https://doi.org/10.4324/9781003010456); seri Routledge Studies in the Qur'an. Akses: Full Access di Taylor & Francis setelah login institusi UCR.
+**Metadata.** Editor Marianna Klar; Routledge (Taylor & Francis), Abingdon/New York; edisi 1; eBook 3 Desember 2020, hardback 4 Desember 2020, halaman hak cipta menulis "First published 2021" (tahun 2020 dipertahankan di sini, sebagian katalog menulis 2021); 418 halaman (viii, 408 halaman isi); eBook ISBN 9781003010456; DOI [10.4324/9781003010456](https://doi.org/10.4324/9781003010456); seri Routledge Studies in the Qur'an. Status akses: berlisensi (Full Access di Taylor & Francis setelah login institusi UCR), kecuali bab 3 (Zellentin) dan bab 6 (Klar) yang open access CC BY-NC-ND 4.0; naskah bab Abdel Haleem terbuka di repositori SOAS.
 Katalog: https://search.library.ucr.edu/discovery/fulldisplay?docid=cdi_informaworld_taylorfrancisbooks_10_4324_9781003010456_version2&vid=01CDL_RIV_INST:UCR
 Platform: https://www.taylorfrancis.com/books/edit/10.4324/9781003010456/structural-dividers-qur-marianna-klar
 
@@ -31,28 +34,28 @@ Platform: https://www.taylorfrancis.com/books/edit/10.4324/9781003010456/structu
 
 ### 2. *Textual Relations in the Qur'an*, Salwa M. S. El-Awa (disertasi PhD, SOAS, 2002)
 
-**Metadata.** Disertasi PhD, School of Oriental and African Studies (SOAS), University of London, 2002; 303 halaman; bahasa Inggris; pembimbing M. A. S. Abdel Haleem; ISBN dan DOI tidak ditampilkan; nomor ProQuest 1978456253. Versi buku (Routledge, 2006) hanya tersedia fisik di UCR, jadi yang diakses adalah versi disertasinya.
+**Metadata.** Disertasi PhD, School of Oriental and African Studies (SOAS), University of London, 2002; bahasa Inggris; pembimbing M. A. S. Abdel Haleem; jumlah halaman belum terverifikasi (salinan yang diperiksa menunjukkan Conclusions berakhir hlm 253, total 258 halaman berkas; angka halaman versi awal catatan ini tidak dipertahankan); ProQuest Number disertasi 10731712, sedangkan 1978456253 adalah ID dokumen ProQuest; ISBN dan DOI tidak ditampilkan. Versi buku: *Textual Relations in the Qur'an: Relevance, Coherence and Structure* (Routledge, terbit pertama 2005, edisi 2006), hanya tersedia fisik di UCR, jadi yang diakses adalah versi disertasinya. Status akses: ProQuest berlisensi; rekaman SOAS eprints 29556 belum terverifikasi terbuka.
 Katalog: https://search.library.ucr.edu/discovery/fulldisplay?docid=cdi_proquest_journals_1978456253&vid=01CDL_RIV_INST:UCR
 Platform: https://www.proquest.com/docview/1978456253
 
-**Struktur.** Judul bab persis tidak ditampilkan di ProQuest. Menurut abstraknya: pengantar berisi tinjauan kajian koherensi Qur'an terdahulu; bab 1–2 landasan teori; bab 3–5 studi kasus Surah al-Ahzab, al-Qiyama, dan al-Talaq.
+**Struktur.** Introduction; Chapter 1, Literature Review; Chapter 2, Textual Relations in Linguistic/Pragmatic Theory; Chapter 3, Sura 33 al-Ahzab; Chapter 4, Sura 75 al-Qiyama; Conclusions; Bibliography. Jadi hanya **dua** studi kasus surah, bukan tiga seperti tertulis pada versi awal catatan ini.
 
 **Argumen kunci.**
 - Koherensi Qur'an dapat dijelaskan dengan teori relevansi (relevance theory) dari pragmatik: pembaca menghubungkan bagian-bagian teks lewat inferensi relevansi, bukan hanya lewat penanda kohesi permukaan.
 - Hubungan antar-bagian teks bekerja pada level ayat maupun surah; pola hubungan itulah yang membuat surah terasa utuh meski topiknya bergeser.
-- Tiga studi kasus menunjukkan pergeseran topik yang tampak meloncat sebenarnya terikat relasi retoris yang dapat dipetakan.
+- Dua studi kasusnya (al-Ahzab dan al-Qiyama) menunjukkan pergeseran topik yang tampak meloncat sebenarnya terikat relasi retoris yang dapat dipetakan.
 - Kerangkanya menjembatani munasabah klasik dengan linguistik teks modern.
 
 **Konsep kunci:** teori relevansi; relasi tekstual; koherensi vs kohesi; inferensi pembaca.
 
 **Cara pakai di repo.**
 1. Teori relevansi menjadi model skor untuk sisi graf nazm-corpus: bobot relasi antar-ayat dihitung dari kedekatan inferensial, bukan hanya kemiripan leksikal.
-2. Analisis al-Ahzab, al-Qiyama, dan al-Talaq menjadi gold standard anotasi relasi untuk melatih dan mengevaluasi modul munasabah geometryqu.
+2. Analisis al-Ahzab dan al-Qiyama menjadi gold standard anotasi relasi untuk melatih dan mengevaluasi modul munasabah geometryqu.
 3. Pembedaan kohesi permukaan vs koherensi inferensial menjadi dua lapisan fitur terpisah di korpus, sehingga pengguna dapat melihat mana kaitan yang ditandai teks dan mana yang disimpulkan pembaca.
 
 ### 3. *Thematic and Structural Coherence in the Qur'an: A Study of 'Islahi's Concept of 'Nazm'*, Mustansir Mir (disertasi PhD, University of Michigan, 1983)
 
-**Metadata.** Disertasi PhD, University of Michigan, Amerika Serikat, 1983; 276 halaman; bahasa Inggris; ISBN, DOI, dan pembimbing tidak ditampilkan; nomor ProQuest 303177483. Versi buku *Coherence in the Qur'an* (1986) hanya tersedia fisik di UCR, jadi yang diakses adalah versi disertasinya.
+**Metadata.** Disertasi PhD, University of Michigan, Amerika Serikat, 1983; bahasa Inggris; pembimbing James A. Bellamy (ketua komite; Fazlur Rahman anggota komite), menurut kata pengantar versi buku; jumlah halaman belum terverifikasi (katalog IIU mencatat 200 halaman; angka versi awal catatan ini tidak dipertahankan); nomor ProQuest 303177483; ISBN dan DOI tidak ditampilkan. Versi buku *Coherence in the Qur'an* (American Trust Publications, Indianapolis, 1986) adalah revisi disertasi ini dan hanya tersedia fisik di UCR, jadi yang diakses adalah versi disertasinya. Status akses: berlisensi; tidak ditemukan salinan resmi di Deep Blue.
 Katalog: https://search.library.ucr.edu/discovery/search?vid=01CDL_RIV_INST%3AUCR&query=any%2Ccontains%2CCoherence%20in%20the%20Qur%27an%20Mustansir%20Mir
 Platform: https://www.proquest.com/docview/303177483
 
@@ -71,14 +74,10 @@ Platform: https://www.proquest.com/docview/303177483
 2. Konsep 'amud menjadi field anotasi tema poros per surah dan fitur pencarian tematik di geometryqu.
 3. Hipotesis pasangan/kelompok surah diuji secara komputasional: ukur kemiripan tematik-leksikal antar-surah berurutan dibandingkan pasangan acak, lalu tampilkan hasilnya sebagai lapisan bukti, bukan klaim.
 
-**Sintesis klaster Qur'an.** Tiga judul ini saling mengunci: Mir memberi arsitektur makro (tiga level nazm dan 'amud), Klar memberi taksonomi penanda batas dari skala bunyi sampai surah utuh, El-Awa memberi mekanisme penghubungnya (relasi relevansi). Untuk geometryqu/nazm-corpus, ketiganya menyarankan model data berlapis: hierarki Mir sebagai struktur, penanda Klar sebagai fitur batas segmen, dan skor relasi El-Awa sebagai bobot graf munasabah — dengan skema pembagian yang bersaing disimpan sebagai lapisan alternatif bersumber, bukan ditimpa.
-
----
-
 ## Judul target yang tidak tersedia digital (tidak dimintakan fisiknya)
 
 - Michel Cuypers, *The Composition of the Qur'an* (Bloomsbury, 2015) — rekaman UCR hanya menawarkan Interlibrary Loan.
 - Raymond Farrin, *Structure and Qur'anic Interpretation* (2014) — hanya Interlibrary Loan.
-- Salwa El-Awa, *Textual Relations in the Qur'ān* versi buku (Routledge, 2006) — hanya salinan fisik; diganti versi disertasinya (no. 2).
-- Mustansir Mir, *Coherence in the Qur'an* versi buku (1986) — hanya fisik; diganti versi disertasinya (no. 3).
+- Salwa El-Awa, *Textual Relations in the Qur'an: Relevance, Coherence and Structure* versi buku (Routledge, terbit pertama 2005, edisi 2006) — hanya salinan fisik; diganti versi disertasinya (no. 2).
+- Mustansir Mir, *Coherence in the Qur'an* versi buku (American Trust Publications, Indianapolis, 1986) — hanya fisik; diganti versi disertasinya (no. 3).
 - Richard Susskind, *Tomorrow's Lawyers* — semua versi yang ditemukan hanya fisik; diganti *Liquid Legal* dan *Justice Apps* (no. 8–9).
