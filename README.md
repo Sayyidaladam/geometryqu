@@ -51,6 +51,12 @@ Al-Qur'an** — lihat repositori
 [nazm-corpus](https://github.com/Sayyidaladam/nazm-corpus) untuk standar,
 dossier, dan keputusan validasi lengkapnya.
 
+## Catatan bacaan & riset UCR
+
+- [Catatan bacaan UCR — klaster Qur'an](riset/catatan-bacaan-ucr-quran.md) — Klar (ed.), El-Awa, Mir; relevansinya ke geometryqu dan nazm-corpus.
+- [Bibliografi UCR — klaster Qur'an](riset/bibliografi-ucr-quran.bib) — BibTeX 3 entri.
+- [Skema field 'amud (tema poros) per surah](riset/amud-tema-poros.md) — gelombang pertama 6 surah berstatus draf.
+
 ## Lisensi
 
 Repo ini berlisensi ganda menurut komponennya:
