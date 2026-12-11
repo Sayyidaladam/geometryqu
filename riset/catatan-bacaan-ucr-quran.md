@@ -14,20 +14,20 @@ Catatan kejujuran metadata: metadata yang tidak ditampilkan katalog/platform tid
 Katalog: https://search.library.ucr.edu/discovery/fulldisplay?docid=cdi_informaworld_taylorfrancisbooks_10_4324_9781003010456_version2&vid=01CDL_RIV_INST:UCR
 Platform: https://www.taylorfrancis.com/books/edit/10.4324/9781003010456/structural-dividers-qur-marianna-klar
 
-**Daftar isi.** Pengantar (Klar); 1. Pembacaan linear/turunnya wahyu (Sinai); 2. Pembatas struktural dalam Surah al-An'am (Zahniser); 3. Awal/akhir sebagai pembatas: Surah al-Nisa' (Klar); 4. Pembatas struktural dalam Surah al-Kahf (El-Awa); 5. Refrain dan formula pembuka dalam Surah al-Qamar (Cuypers); 6. Pola struktural dalam tafsir al-Biqa'i (Saleh); 7. Pengulangan frasa dalam tafsir Tabari (Klar); 8. Tanda penutup 'ain dalam mushaf India (Haq); 9. Tanda rukuk dalam mushaf Asia Selatan (Pink); 10. Tanda 'ayn (Elmaz); 11. Pembatas dalam terjemahan Pickthall (Gonzalez); 12. Konvensi pembagian dalam terjemahan modern (Hjelm).
+**Daftar isi** (dikoreksi 11 Des 2026 terhadap daftar isi penerbit; versi awal catatan ini keliru menyebut isi babnya). 1. Structural Dividers in the Qur'an: Preliminary Remarks (Klar). Bagian I, struktur yang bersaing: 2. The Poetics of Surat Al 'Imran's Narrative Structure, Q 3 (Reda); 3. Beyond Ring Composition: Surat al-'Alaq, Q 96 (Zellentin); 4. The Miraculous Birth Stories in Surat Maryam, Q 19 (Zahniser). Bagian II, penanda struktural skala kecil: 5. Oaths in the Qur'an (Schmid); 6. A Preliminary Catalogue of Qur'anic Saj' Techniques (Klar); 7. Discourse Markers and Intertextual Relations: Surat Taha, Q 20 (El-Awa). Bagian III, surah komposit: 8. Introductory Oaths and Composite Surahs (Stewart); 9. Structural Coherence in the Qur'an (Abdel Haleem); 10. Redactional History of the Medinan Qur'an: Surat al-Nisa', Q 4, dan Surat al-Ma'idah, Q 5 (Sinai).
 
 **Argumen kunci.**
 - Teks Qur'an dapat dibaca sebagai satuan-satuan retoris yang dibatasi penanda yang dapat dikenali, bukan sekadar rangkaian ayat.
-- Penandanya beragam lintas zaman: refrain, formula pembuka, pengulangan frasa, sampai tanda fisik mushaf seperti rukuk dan 'ain. Struktur dengan demikian adalah fenomena tekstual sekaligus material dan resepsi.
-- Studi kasusnya menunjukkan pembacaan struktural bekerja pada level surah utuh (al-An'am, al-Nisa', al-Kahf, al-Qamar) dan di dalam tradisi tafsir (al-Biqa'i, Tabari).
-- Terjemahan modern mewarisi sekaligus menciptakan pembagian struktural; segmentasi teks tidak pernah netral.
+- Penandanya beragam skala: sumpah pembuka dan di tengah surah, saj' (ritme, rima, paralelisme morfologis), serta kata penghubung dan penanda wacana. Struktur dengan demikian bekerja dari level bunyi sampai level surah utuh.
+- Studi kasusnya menunjukkan struktur yang bersaing dapat hidup berdampingan dalam satu surah (Al 'Imran, al-'Alaq, Maryam), dan surah Madaniyah panjang (al-Nisa', al-Ma'idah) perlu dibaca juga dengan pertanyaan redaksionalnya.
+- Segmentasi teks tidak pernah netral: pendekatan yang berbeda menghasilkan pembagian yang berbeda, sehingga korpus harus menyimpan skema yang bersaing, bukan memaksakan satu.
 
-**Konsep kunci:** structural dividers; satuan retoris; refrain sebagai penanda batas; tanda mushaf (rukuk, 'ain/'ayn).
+**Konsep kunci:** structural dividers; struktur yang bersaing; sumpah sebagai penanda; saj'; penanda wacana; surah komposit.
 
 **Cara pakai di repo.**
-1. Taksonomi penanda batas (refrain, formula, pengulangan, tanda mushaf) menjadi skema fitur deteksi batas segmen di geometryqu, melengkapi deteksi simetri/ring composition yang sudah ada.
-2. Bab El-Awa tentang al-Kahf dan bab Cuypers tentang al-Qamar menjadi kasus uji berlabel pakar untuk memvalidasi segmentasi otomatis nazm-corpus.
-3. Bab tanda rukuk/'ain memberi lapisan anotasi historis: korpus menyimpan beberapa skema pembagian yang bersaing per surah, bukan satu segmentasi tunggal yang dianggap final.
+1. Taksonomi penanda batas (sumpah, saj', paralelisme, penanda wacana) menjadi skema fitur deteksi batas segmen di geometryqu, melengkapi deteksi simetri/ring composition yang sudah ada.
+2. Studi kasus Reda (Al 'Imran), Zellentin (al-'Alaq), Zahniser (Maryam), dan El-Awa (Taha) menjadi kasus uji berlabel pakar untuk memvalidasi segmentasi otomatis nazm-corpus.
+3. Gagasan struktur yang bersaing memberi prinsip anotasi: korpus menyimpan beberapa skema pembagian per surah beserta sumbernya, bukan satu segmentasi tunggal yang dianggap final.
 
 ### 2. *Textual Relations in the Qur'an*, Salwa M. S. El-Awa (disertasi PhD, SOAS, 2002)
 
@@ -71,7 +71,7 @@ Platform: https://www.proquest.com/docview/303177483
 2. Konsep 'amud menjadi field anotasi tema poros per surah dan fitur pencarian tematik di geometryqu.
 3. Hipotesis pasangan/kelompok surah diuji secara komputasional: ukur kemiripan tematik-leksikal antar-surah berurutan dibandingkan pasangan acak, lalu tampilkan hasilnya sebagai lapisan bukti, bukan klaim.
 
-**Sintesis klaster Qur'an.** Tiga judul ini saling mengunci: Mir memberi arsitektur makro (tiga level nazm dan 'amud), Klar memberi taksonomi penanda batas mikro dan historis, El-Awa memberi mekanisme penghubungnya (relasi relevansi). Untuk geometryqu/nazm-corpus, ketiganya menyarankan model data berlapis: hierarki Mir sebagai struktur, penanda Klar sebagai fitur batas segmen, dan skor relasi El-Awa sebagai bobot graf munasabah — dengan skema pembagian historis (rukuk/'ain) disimpan sebagai lapisan alternatif, bukan ditimpa.
+**Sintesis klaster Qur'an.** Tiga judul ini saling mengunci: Mir memberi arsitektur makro (tiga level nazm dan 'amud), Klar memberi taksonomi penanda batas dari skala bunyi sampai surah utuh, El-Awa memberi mekanisme penghubungnya (relasi relevansi). Untuk geometryqu/nazm-corpus, ketiganya menyarankan model data berlapis: hierarki Mir sebagai struktur, penanda Klar sebagai fitur batas segmen, dan skor relasi El-Awa sebagai bobot graf munasabah — dengan skema pembagian yang bersaing disimpan sebagai lapisan alternatif bersumber, bukan ditimpa.
 
 ---
 

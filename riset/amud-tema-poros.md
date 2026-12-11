@@ -23,33 +23,46 @@ Field 'amud hidup di level surah. Relasi antar-surah (pasangan/kelompok) dan rel
 | `amud_status` | enum | ya | `belum` / `draf` / `terverifikasi` |
 | `pasangan` | integer atau null | tidak | Nomor surah pasangan menurut hipotesis pasangan surah, bila diklaim |
 | `kelompok` | string atau null | tidak | Label kelompok surah menurut Islahi, bila diklaim |
-| `catatan` | string | tidak | Bukti tekstual singkat: refrain, formula pembuka/penutup, pengulangan frasa (taksonomi penanda Klar) |
+| `catatan` | string | tidak | Bukti tekstual singkat: sumpah, saj', paralelisme, penanda wacana (taksonomi penanda Klar) |
 
 ## Aturan pengisian
 
 1. **Tidak ada 'amud tanpa sumber.** Setiap rumusan tema poros wajib membawa `amud_sumber`. Rumusan dari kajian sendiri ditulis apa adanya sebagai kajian sendiri, bukan disandarkan ke Islahi.
 2. **Status jujur.** `draf` untuk rumusan yang belum diuji ke seluruh bagian surah; `terverifikasi` hanya setelah bagian-bagian surah dipetakan ke tema poros itu dan pengecualiannya dicatat.
-3. **Penanda batas sebagai bukti.** Kolom `catatan` mengutamakan penanda yang dapat diperiksa (refrain, formula, pengulangan, tanda rukuk/'ain) mengikuti taksonomi Klar, bukan kesan umum.
+3. **Penanda batas sebagai bukti.** Kolom `catatan` mengutamakan penanda yang dapat diperiksa (sumpah, saj', paralelisme, penanda wacana) mengikuti taksonomi Klar, bukan kesan umum.
 4. **Hipotesis pasangan/kelompok dapat diuji.** Klaim `pasangan`/`kelompok` disimpan sebagai hipotesis berlabel sumber, supaya kelak bisa diuji komputasional (kemiripan tematik-leksikal antar-surah berurutan vs acak) tanpa mencampur klaim dan bukti.
-5. **Skema pembagian bersaing disimpan, bukan ditimpa.** Segmentasi historis (rukuk, 'ain) adalah lapisan anotasi alternatif; field 'amud tidak menghapusnya.
+5. **Skema pembagian bersaing disimpan, bukan ditimpa.** Skema segmentasi yang bersaing adalah lapisan anotasi alternatif bersumber; field 'amud tidak menghapusnya.
 
-## Contoh record (format, bukan data final)
+## Gelombang pertama (diisi 11 Desember 2026, status draf)
+
+Enam surah studi kasus dalam Klar (ed.) 2020. Rumusan 'amud di bawah adalah **draf kajian sendiri**, disusun untuk diuji terhadap studi kasus bab-bab itu; ini **bukan** rumusan Islahi dan tidak boleh dikutip sebagai rumusan Islahi. Status semuanya `draf` sampai bagian-bagian surah dipetakan ke tema porosnya dan pengecualiannya dicatat. Pasangan/kelompok sengaja dikosongkan: klaim Islahi tentang itu belum diverifikasi dari sumbernya.
+
+| Surah | 'Amud (draf) | Penanda/bukti awal | Studi kasus Klar |
+|---|---|---|---|
+| 3, Al 'Imran | Keteguhan iman menghadapi ujian, perdebatan Ahli Kitab, dan kekalahan perang | Struktur naratif surah sebagai kesatuan puitis | Reda, bab 2 |
+| 4, al-Nisa' | Keadilan sosial: hak perempuan, yatim, dan tatanan komunitas yang adil | Surah Madaniyah panjang; baca dengan pertanyaan lapisan redaksional Sinai | Sinai, bab 10 |
+| 5, al-Ma'idah | Memenuhi akad dan batas-batas hukum dalam relasi dengan Allah dan Ahli Kitab | Pembuka perintah memenuhi akad; penutup soal Isa dan meja hidangan | Sinai, bab 10 |
+| 19, Maryam | Rahmat Allah yang bekerja lewat kelahiran ajaib dan pembelaan terhadap Maryam dan Isa | Struktur cincin pembuka surah; kisah kelahiran sebagai poros | Zahniser, bab 4 |
+| 20, Taha | Wahyu sebagai pengingat yang menenangkan, bukan kesengsaraan; keteguhan Musa menghadapi Fir'aun | Penanda wacana dan relasi intertekstual antar-bagian | El-Awa, bab 7 |
+| 96, al-'Alaq | Membaca dengan nama Tuhan Pencipta melawan kesombongan manusia yang merasa cukup | Struktur yang bersaing dalam satu surah pendek; pergeseran dari wahyu pertama ke penolakan | Zellentin, bab 3 |
+
+Contoh record gelombang pertama:
 
 ```json
 {
-  "surah": 18,
-  "nama": "al-Kahf",
-  "amud": "",
-  "amud_sumber": "",
-  "amud_status": "belum",
+  "surah": 19,
+  "nama": "Maryam",
+  "amud": "Rahmat Allah yang bekerja lewat kelahiran ajaib dan pembelaan terhadap Maryam dan Isa",
+  "amud_sumber": "Draf kajian sendiri, 11 Des 2026; diuji terhadap Zahniser dalam Klar (ed.) 2020, bab 4. Bukan rumusan Islahi.",
+  "amud_status": "draf",
   "pasangan": null,
   "kelompok": null,
-  "catatan": "Kasus uji segmentasi: bab El-Awa dalam Klar (ed.) 2020 membahas pembatas struktural surah ini; isi 'amud setelah bab itu dikaji."
+  "catatan": "Struktur cincin pembuka surah; kisah kelahiran ajaib sebagai poros naratif."
 }
 ```
 
 ## Langkah pengisian berikutnya
 
-1. Isi `amud` untuk surah-surah yang sudah punya dossier/kajian di repo, dengan sumbernya.
-2. Jadikan al-Kahf, al-An'am, al-Nisa', dan al-Qamar (studi kasus Klar) sebagai gelombang pertama, karena penanda batasnya sudah dipetakan pakar.
-3. Setelah minimal satu kelompok surah lengkap, jalankan uji kemiripan antar-surah berurutan vs acak dan simpan hasilnya sebagai lapisan bukti terpisah.
+1. Uji enam rumusan gelombang pertama ke seluruh bagian surahnya; naikkan status ke `terverifikasi` hanya bila pengecualiannya sudah dicatat.
+2. Isi `amud` untuk surah-surah yang sudah punya dossier/kajian di repo, dengan sumbernya.
+3. Verifikasi klaim pasangan/kelompok Islahi dari sumbernya sebelum mengisi field `pasangan`/`kelompok`; setelah minimal satu kelompok lengkap, jalankan uji kemiripan antar-surah berurutan vs acak dan simpan hasilnya sebagai lapisan bukti terpisah.
